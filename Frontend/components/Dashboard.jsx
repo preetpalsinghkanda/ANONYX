@@ -1,8 +1,9 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import Bar from "./Bar";
 import ChatSection from "./ChatSection";
 import ChatBox from "./ChatBox";
 import socket from "../src/lib/socket";
+import AddAccept from "./AddAccept";
 
 const Dashboard = () => {
   useEffect(() => {
@@ -23,13 +24,40 @@ const Dashboard = () => {
     };
   }, []);
 
+  const [note, setNote] = useState();
+
   return (
-    <div className="flex items-center justify-center h-screen p-5">
+    <div className="flex relative items-center justify-center h-screen p-5">
       <div className="flex items-stretch bg-[#EFF5F5] px-8 py-8 h-full rounded-2xl max-w-7xl max-h-[662px] overflow-hidden  w-full  mx-auto ">
         <Bar />
         <ChatBox />
         <ChatSection />
+        <div className="h-full min-h-0 flex flex-col flex-1">
+          <AddAccept />
+        </div>
       </div>
+
+      {note && (
+        <div className="absolute inset-0 bg-black/70 z-200">
+          <div>
+            <div className="flex items-center justify-center gap-2 flex-col  h-screen ">
+              <div className="bg-white max-h-100 max-w-xl px-4 py-4 border  overflow-hidden rounded-2xl gap-2 overflow-y-auto">
+                <span className="px-6 rounded-xl py-2 ">Request Note</span>
+                <p className="bg-[#EFF5F5] rounded-xl text-justify  py-2 px-3 my-2">
+                  Lorem, ipsum dolor sit amet consectetur adipisicing elit.
+                  Cumque
+                </p>
+              </div>
+              <button
+                onClick={() => setNote(false)}
+                className="border px-6 text-md rounded-md bg-white cursor-pointer py-1 font-[500] tracking-[1px]"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
