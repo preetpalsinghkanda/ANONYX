@@ -16,15 +16,15 @@ const messageSchema = new mongoose.Schema({
     chatType: {
         type: String,
         enum: ["public", "private", "group"],
-        required  : true,
+        required: true,
 
     },
-    publicGroupId :{
-        type : mongoose.Schema.Types.ObjectId,
+    publicGroupId: {
+        type: mongoose.Schema.Types.ObjectId,
         // default:
-        ref : "Room"
+        ref: "Room"
     },
-    receiver : {
+    receiver: {
         type: mongoose.Schema.Types.ObjectId,
         ref: "User"
     }

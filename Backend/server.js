@@ -103,10 +103,28 @@ SI.on("connection", (socket) => {
 
   socket.on("join_public", async () => {
 
-    await socket.join("public")
-    console.log(socket.user.anonyxName, "Just Joined public chat", socket.rooms.has("public"))
+
+    try {
+      await socket.join("public")
+      console.log(socket.user.anonyxName, "Just Joined public chat", socket.rooms.has("public"))
+
+      const msg = await Message.find({
+        chatType: "public",
+      }).sort({
+        createdAt: -1
+      }).limit(100).populate("sender", "anonyxName")
+
+      msg.reverse()
+
+      socket.emit("public_messages", msg)
+
+
+    } catch (err) {
+      console.log(err.message)
+    }
 
   })
+
 
   socket.on("send_message", async (data) => {
     try {
@@ -137,7 +155,6 @@ SI.on("connection", (socket) => {
       console.log(err.message)
     }
   })
-
 
   socket.on("disconnect", () => {
     console.log(socket.user.anonyxName, "disconnect");

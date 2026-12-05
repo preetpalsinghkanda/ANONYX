@@ -7,9 +7,7 @@ import { io } from "socket.io-client"
 const socket = io(
     import.meta.env.VITE_URL, {
     autoConnect: false,
-    // auth: {
-    //     token
-    // },
+    auth: (cb) => cb({ token: localStorage.getItem("token") })
 }
 )
 

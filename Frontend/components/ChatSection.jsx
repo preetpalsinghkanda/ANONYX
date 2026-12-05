@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faBell as faBellSolid,
@@ -24,6 +24,8 @@ const ChatSection = () => {
   const [notification, setNotification] = useState(false);
   const [fav, setFav] = useState(false);
 
+  const bottomRef = useRef(null);
+
   const handleEmoji = (emojiIcon) => {
     setMessage((p) => p + emojiIcon.emoji);
   };
@@ -37,16 +39,30 @@ const ChatSection = () => {
   };
 
   useEffect(() => {
+    const handlePublicMessages = (data) => {
+      setMessages(data);
+    };
     const handleReceiveMsg = (data) => {
       setMessages((p) => [...p, data]);
     };
+    // const joinPublic=()=> socket.emit("join_public")
 
+    socket.on("public_messages", handlePublicMessages);
     socket.on("receive_message", handleReceiveMsg);
+    // socket.on("connect", joinPublic);
+
+    // if (socket.connected) joinPublic();
 
     return () => {
+      socket.off("public_messages", handlePublicMessages);
       socket.off("receive_message", handleReceiveMsg);
+      // socket.off("connect" ,joinPublic)
     };
   }, []);
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages]);
 
   return (
     <div className="flex  overflow-hidden items-center gap-1  w-120  relative flex-col justify-between min-h-0 h-full">
@@ -100,6 +116,7 @@ const ChatSection = () => {
               </div>
             );
           })}
+          <div ref={bottomRef} />
         </div>
 
         {showEmoji && (
