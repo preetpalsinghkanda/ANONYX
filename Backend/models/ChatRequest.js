@@ -17,11 +17,11 @@ const chatRequestSchema = new mongoose.Schema(
             trim: true,
             default: "hey accept my request!",
 
-            status: {
-                type: String,
-                enum: ["pending", "accepted", "rejected"],
-                default: "pending"
-            }
+        },
+        status: {
+            type: String,
+            enum: ["pending", "accepted", "rejected"],
+            default: "pending"
         }
     },
     { timestamps: true },

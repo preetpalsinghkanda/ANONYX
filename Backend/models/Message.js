@@ -24,6 +24,11 @@ const messageSchema = new mongoose.Schema({
         // default:
         ref: "Room"
     },
+    chat: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Chats",
+        default: null
+    },
     receiver: {
         type: mongoose.Schema.Types.ObjectId,
         ref: "User"
@@ -36,6 +41,7 @@ const messageSchema = new mongoose.Schema({
 
 )
 
-const Message = mongoose.model("Message", messageSchema)
+messageSchema.index({ chat: 1, createdAt: -1 })
 
-module.exports = Message
+module.exports = mongoose.model("Message", messageSchema)
+

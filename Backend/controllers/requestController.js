@@ -6,7 +6,7 @@ const Chats = require("../models/Chats");
 
 
 const createKey = (x, y) => {
-    [String(x), String(y)].sort().join("_")
+    return [String(x), String(y)].sort().join("_")
 }
 
 const searchCode = async (req, res) => {
@@ -14,15 +14,28 @@ const searchCode = async (req, res) => {
 
         const code = req.params.code?.trim()
 
-        if (!code) return console.log("code not found")
+        if (!code)
+            return res.status(404).json({
+                msg: "code not found"
+            })
+
+
 
 
         const user = await User.findOne({ secretCode: code })
 
-        if (!user) return console.log("user not found")
+        if (!user)
+            return res.status(404).json({
+
+                msg: "user not found"
+            })
+
 
         if (String(user._id) === String(req.userId)) {
-            return console.log("it's your code")
+            return res.status(400).json({
+                msg: "it's your code",
+            })
+
         }
 
         return res.status(200).json({ user })
@@ -30,7 +43,9 @@ const searchCode = async (req, res) => {
 
 
     } catch (err) {
-        return console.log(err.message)
+        return res.status(500).json({
+            msg: err.message,
+        })
 
     }
 }
@@ -56,10 +71,10 @@ const sendRequest = async (req, res) => {
         }
 
 
-        const pairKey = createKey(me, toId)
+        const chatKey = createKey(me, toId)
 
         const alreadyChat = await Chats.findOne({
-            pairKey
+            chatKey
         })
 
         if (alreadyChat) {
@@ -84,7 +99,9 @@ const sendRequest = async (req, res) => {
 
 
     } catch (err) {
-        return console.log(err.message)
+        return res.status(500).json({
+            msg: err.message,
+        })
     }
 }
 
@@ -106,7 +123,7 @@ const receiveRequest = async (req, res) => {
 
     } catch (err) {
         return res.status(500).json({
-            msg: err.msg
+            msg: err.message
         })
     }
 }
@@ -114,6 +131,62 @@ const receiveRequest = async (req, res) => {
 
 const handleRequest = async (req, res) => {
     try {
+        const { action } = req.body
+
+        if (!["accept", "reject"].includes(action)) {
+            return res.status(400).json({
+                msg: "Invalid"
+            })
+        }
+
+
+        // request
+        const request = await chatRequestSchema.findOne({
+            _id: req.params.id,
+            to: req.userId,
+            status: "pending"
+        })
+
+        if (!request) {
+            return res.status(404).json({
+                msg: "Request not found"
+            })
+        }
+
+        if (action == "reject") {
+            request.status = "rejected"
+            await request.save()
+
+            return res.status(200).json({
+                msg: "Request rejected "
+            })
+        }
+
+        request.status = "accepted"
+        await request.save()
+
+
+        const chatKey = createKey(request.from, request.to)
+
+
+        const chat = await Chats.findOneAndUpdate(
+            { chatKey }, {
+            $setOnInsert: {
+                members: [request.from, request.to],
+                chatKey
+            }
+        }, {
+            upsert: true,
+            new: true
+        }
+        )
+
+
+
+        return res.status(200).json({
+            msg: "Request accepted",
+            chatId: chat._id
+        })
 
     } catch (err) {
         return res.status(500).json({
@@ -123,4 +196,4 @@ const handleRequest = async (req, res) => {
 }
 
 
-module.exports = { searchCode, sendRequest, receiveRequest }
+module.exports = { searchCode, sendRequest, receiveRequest, handleRequest }
