@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import UserChat from "./UserChat";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -8,9 +8,90 @@ import {
   faPlus,
 } from "@fortawesome/free-solid-svg-icons";
 import img from "../src/data/images";
+import api from "../src/lib/api"
+import socket from "../src/lib/socket"
 
-const AddAccept = () => {
+const AddAccept = ({ setNote }) => {
   const [option, setOption] = useState("add");
+  const [requests, setRequests] = useState([])
+  const [noteShow, setNoteShow] = useState(false)
+  const [err, setErr] = useState("")
+
+  const [result, setResult] = useState(null)
+
+  const [code, setCode] = useState("")
+  const [noteText, setNoteText] = useState("")
+
+  useEffect(() => {
+
+    api.get("/request/incoming").then((x) => setRequests(x.data.requests)).catch((err) => console.log(err.message))
+
+
+    const handleNewRequest = (x) => {
+      setRequests((y) => [x, ...y])
+    }
+
+    socket.on("new_request", handleNewRequest)
+
+
+    return () => socket.off("new_request", handleNewRequest)
+  }, [])
+
+  const handleSearchRequest = async () => {
+
+    setResult(null)
+    setRequests([])
+    setNoteShow(false)
+    setErr("")
+
+    if (!code.trim()) return console.log("enter code please!")
+
+    try {
+      const response = await api.get(`/request/search/${code.trim()}`)
+      setResult(response.data.user)
+
+    } catch (err) {
+      setErr(err.response.data.msg)
+
+    }
+  }
+
+  const handleSendRequest = async () => {
+
+
+    setNoteShow(false)
+
+
+
+    try {
+
+      const response = await api.post("/request/send", {
+        toId: result._id,
+        note: noteText,
+      })
+
+      setErr(response.data.msg)
+      setNoteText("")
+      setCode("")
+      setResult(null)
+
+
+    } catch (err) {
+      setErr(err.message)
+    }
+  }
+
+  const handleRespondRequest = async (id, action) => {
+    try {
+
+      await api.put(`/request/${id}`, { action })
+      setRequests((x) => x.filter((y) => y._id !== id))
+
+    } catch (err) {
+      console.log(err.message)
+    }
+  }
+
 
   return (
     <div className=" pl-5 flex flex-col h-full mon-h-0   flex-1 ">
@@ -25,56 +106,20 @@ const AddAccept = () => {
           onClick={() => setOption("req")}
           className={` ${option === "req" ? "bg-[#EFF5F5]" : ""} py-1 px-5 rounded-lg  duration-300 transition-all cursor-pointer`}
         >
-          Request
+          Request <span className="text-red-500">{requests.length > 0 && requests.length}</span>
         </span>
       </div>
 
       {option === "req" ? (
-        <div className="overflow-y-auto min-h-0">
+        <div className="overflow-y-auto flex gap-2 flex-col min-h-0">
           {/* <UserChat /> */}
-          <div className="flex bg-[#D6E3E6] rounded-2xl justify-between  py-3 px-4">
-            <div className="flex gap-3">
-              <div className=" border rounded-full h-13 w-13 overflow-hidden ">
-                <img
-                  className="overflow-hidden object-cover w-full h-full"
-                  src={img[4].url}
-                  alt=""
-                />
-              </div>
-              <div className="flex flex-col justify-center  gap-1">
-                <span className="font-fira">David Jason</span>
-                <p className="text-xs text-[#0000008d] font-bold cursor-pointer  flex items-center">
-                  View Note
-                </p>
-              </div>
-            </div>
-            <div className="gap-1 flex flex-col">
-              <div className="border  cursor-pointer bg-[#008000af] py-1 text-white flex items-center justify-center rounded-full px-3 ">
-                <FontAwesomeIcon icon={faCheck} />
-              </div>
-              <div className=" bg-[#ff0000bd] text-white flex items-center justify-center cursor-pointer rounded-full px-3 py-1">
-                <FontAwesomeIcon icon={faXmark} />
-              </div>
-            </div>
-          </div>
-        </div>
-      ) : (
-        <div className="flex flex-col gap-3 min-h-0 flex-1 items-center justify-center">
-          <div className="flex gap-6 items-center justify-center border-2 border-white rounded-xl py-2 px-6 w-fit">
-            <input
-              maxLength={6}
-              className="tracking-[9px] flex items-center justify-center font-extrabold text-2xl w-42 outline-none uppercase font-fira "
-              type="text"
-            />
-            <span className="cursor-pointer text-[#497175]  text-2xl">
-              <FontAwesomeIcon className="" icon={faMagnifyingGlass} />
-            </span>
-          </div>
+          {requests.length === 0 && (<p className="border flex items-center justify-center py-2">No requests found :(</p>)}
 
-          <div className=" w-full min-h-0 flex-1 rounded-2xl">
+          {requests.map((x) => (
+
             <div className="flex bg-[#D6E3E6] rounded-2xl justify-between  py-3 px-4">
               <div className="flex gap-3">
-                <div className="  rounded-full h-13 w-13 overflow-hidden ">
+                <div className=" border rounded-full h-13 w-13 overflow-hidden ">
                   <img
                     className="overflow-hidden object-cover w-full h-full"
                     src={img[4].url}
@@ -82,16 +127,76 @@ const AddAccept = () => {
                   />
                 </div>
                 <div className="flex flex-col justify-center  gap-1">
-                  <span className="font-fira">David Jason</span>
-                  <p className="text-xs tracking-[2px] text-[#0000008d] font-bold cursor-pointer  flex items-center">
-                    BGMK4T
+                  <span className="font-fira">{x.from?.anonyxName}</span>
+                  <p onClick={() => setNote(x.note)} className="text-xs text-[#0000008d] font-bold cursor-pointer  flex items-center">
+                    View Note
                   </p>
                 </div>
               </div>
-              <div className="gap-1 text-[#335d61] cursor-pointer items-center justify-center text-xl rounded-full px-4 flex flex-col">
-                <FontAwesomeIcon icon={faPlus} />
+              <div className="gap-1 flex flex-col">
+                <div onClick={() => handleRespondRequest(x._id, "accept")} className="border  cursor-pointer bg-[#008000af] py-1 text-white flex items-center justify-center rounded-full px-3 ">
+                  <FontAwesomeIcon icon={faCheck} />
+                </div>
+                <div onClick={() => handleRespondRequest(x._id, "reject")} className=" bg-[#ff0000bd] text-white flex items-center justify-center cursor-pointer rounded-full px-3 py-1">
+                  <FontAwesomeIcon icon={faXmark} />
+                </div>
               </div>
             </div>
+          ))}
+
+        </div>
+      ) : (
+        <div className="flex flex-col gap-3 min-h-0 flex-1 items-center justify-center">
+          <div className="flex gap-6 items-center justify-center border-2 border-white rounded-xl py-2 px-6 w-fit">
+            <input
+              onChange={(x) => setCode(x.target.value)}
+              value={code}
+              maxLength={5}
+              className="tracking-[9px] flex items-center justify-center font-extrabold text-2xl w-42 outline-none uppercase  font-fira "
+              type="text"
+            />
+            <span className="cursor-pointer  text-[#497175]  text-2xl">
+              <FontAwesomeIcon onClick={handleSearchRequest} className="" icon={faMagnifyingGlass} />
+            </span>
+          </div>
+
+          {err && <p className="text-sm font-fira text-black/60">{err}</p>}
+
+          <div className=" w-full min-h-0  flex-1 rounded-2xl">
+
+            {result && (
+              <div className="flex  bg-[#D6E3E6] rounded-2xl justify-between  py-3 px-4">
+                <div className="flex gap-3">
+                  <div className="  rounded-full h-13 w-13 overflow-hidden ">
+                    <img
+                      className="overflow-hidden object-cover w-full h-full"
+                      src={img[4].url}
+                      alt=""
+                    />
+                  </div>
+                  <div className="flex flex-col justify-center  gap-1">
+                    <span className="font-fira">{result.anonyxName}</span>
+                    <p className="text-xs tracking-[2px] text-[#0000008d] font-bold cursor-pointer  flex items-center">
+                      {result.secretCode}
+                    </p>
+                  </div>
+                </div>
+                <div onClick={() => setNoteShow(!noteShow)} className="gap-1 text-[#335d61] cursor-pointer items-center justify-center text-xl rounded-full px-4 flex flex-col">
+                  <FontAwesomeIcon icon={faPlus} />
+                </div>
+              </div>
+            )}
+            {noteShow &&
+              (<div className="flex my-4 flex-col gap-3">
+
+                <textarea onChange={(x) => setNoteText(x.target.value)} placeholder="write a note (It's optional)" className="rounded-xl resize-none outline-none  bg-white text-black px-2 py-1 text-sm tracking-[px] font-fira h-40" name="" id="" value={noteText}></textarea>
+
+                <button onClick={handleSendRequest} className="rounded-2xl cursor-pointer py-2 font-fira border bg-[#335d61] text-white">Send Request</button>
+
+
+              </div>)}
+
+
           </div>
         </div>
       )}

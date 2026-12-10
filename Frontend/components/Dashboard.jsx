@@ -39,7 +39,7 @@ const Dashboard = () => {
         <ChatBox activeChat={activeChat} setActiveChat={setActiveChat} />
         <ChatSection activeChat={activeChat} />
         <div className="h-full min-h-0 flex flex-col flex-1">
-          <AddAccept />
+          <AddAccept setNote={setNote} />
         </div>
       </div>
 
@@ -50,8 +50,7 @@ const Dashboard = () => {
               <div className="bg-white max-h-100 max-w-xl px-4 py-4 border  overflow-hidden rounded-2xl gap-2 overflow-y-auto">
                 <span className="px-6 rounded-xl py-2 ">Request Note</span>
                 <p className="bg-[#EFF5F5] rounded-xl text-justify  py-2 px-3 my-2">
-                  Lorem, ipsum dolor sit amet consectetur adipisicing elit.
-                  Cumque
+                  {note}
                 </p>
               </div>
               <button

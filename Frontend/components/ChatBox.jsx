@@ -111,17 +111,23 @@ const ChatBox = ({ activeChat, setActiveChat }) => {
 
         {optionChat === "public" && (
 
-          <UserChat name={"Public Chat"} photo={6} active={!activeChat} onClick={() => setActiveChat(null)} />
+          <UserChat name={"Movie Chat"} photo={6} active={!activeChat} onClick={() => setActiveChat(null)} lastMsg={"14 members"} />
+        )}
+
+        {optionChat === "all" && chats.length === 0 && (
+          <p className="font-fira  w-full flex items-center justify-center py-6">
+            No person here for chat
+          </p>
         )}
 
 
         {optionChat === "all" && chats.map((x) => (
 
-          <UserChat name={x.user?.anonyxName} />
+          <UserChat key={x._id} name={x.user?.anonyxName} active={activeChat?._id === x._id} onClick={() => setActiveChat(x)} />
         ))}
 
         {optionChat === "group" && (
-          <p>Working on Group Chats(Coming soon)</p>
+          <p className="font-fira py-5 flex items-center justify-center flex-col ">Working on Group Chats<span>(Coming soon)</span></p>
         )}
       </div>
 

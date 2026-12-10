@@ -110,7 +110,7 @@ const LoginPage = () => {
                   type="text"
                 />
                 <input
-                  maxLength={6}
+                  maxLength={5}
                   value={secretPin}
                   onChange={(x) => setSecretPin(x.target.value)}
                   placeholder="PIN"

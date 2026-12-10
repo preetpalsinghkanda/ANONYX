@@ -79,6 +79,8 @@ app.use(express.json());
 //mongo connect
 connectDataBase();
 
+app.set("io", SI)
+
 //test route !
 app.get("/", (req, res) => {
   res.status(200).json({
@@ -95,6 +97,7 @@ app.use("/admin", adminRoutes);
 //auth route
 app.use('/auth', authRoutes)
 
+app.use("/request", ChatRequest)
 
 
 
@@ -128,7 +131,7 @@ SI.on("connection", (socket) => {
   })
 
 
-  socket.on("send_message", async (data) => {
+  socket.on("send_message", async ({data}) => {
     try {
 
       const msgText = data.message?.trim()
