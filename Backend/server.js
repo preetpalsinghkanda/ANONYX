@@ -11,7 +11,7 @@ const Message = require("./models/Message.js")
 const adminRoutes = require("./routes/admin.js");
 const authRoutes = require('./routes/auth.js')
 const Chats = require("./models/Chats.js")
-const ChatRequest = require("./routes/")
+const ChatRequest = require("./routes/request.js")
 
 // const code = require("./utils/secretPin");
 

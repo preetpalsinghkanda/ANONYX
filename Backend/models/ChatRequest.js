@@ -27,4 +27,4 @@ const chatRequestSchema = new mongoose.Schema(
     { timestamps: true },
 )
 
-module.exports = mongoose.model(chatRequestSchema)
+module.exports = mongoose.model("ChatRequest", chatRequestSchema)

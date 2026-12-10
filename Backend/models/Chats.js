@@ -13,4 +13,4 @@ const chatSchema = new mongoose.Schema({
   },
 });
 
-module.exports = mongoose.model(chatSchema);
+module.exports = mongoose.model("Chat" ,chatSchema);

@@ -1,8 +1,29 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import img from "../src/data/images";
+// import 
+import UserChat from "./UserChat"
+import socket from "../src/lib/socket"
+import api from "../src/lib/api"
 
-const ChatBox = () => {
+
+const ChatBox = ({ activeChat, setActiveChat }) => {
+
+
   const [optionChat, setOptionChat] = useState("all");
+
+  const [chats, setChats] = useState([])
+
+
+  const chatRequest = () => {
+    api.get("/request/chats").then((x) => setChats(x.data.chats)).catch((err) => console.log(err.message))
+  }
+
+  useEffect(() => {
+    chatRequest()
+    socket.on("request_accepted", chatRequest)
+    return () => socket.off("request_accepted", chatRequest)
+  }, [])
+
 
   return (
     <div className=" flex-col  pl-3 min-w-90 flex item-center ">
@@ -64,7 +85,7 @@ const ChatBox = () => {
         </span>
       </div>
 
-      <div className=" w-full mt-2">
+      {/* <div className=" w-full mt-2">
         <div className="flex cursor-pointer hover:bg-[#D6E3E6] py-3 rounded-2xl px-4 items-center justify-between ">
           <div className="flex gap-3 items-center ">
             <div className="h-13 w-13 overflow-hidden rounded-full">
@@ -82,7 +103,29 @@ const ChatBox = () => {
             </span>
           </div>
         </div>
+      </div> */}
+
+
+
+      <div className="flex-col overflow-y-auto flex-1 min-h-0 items-center flex">
+
+        {optionChat === "public" && (
+
+          <UserChat name={"Public Chat"} photo={6} active={!activeChat} onClick={() => setActiveChat(null)} />
+        )}
+
+
+        {optionChat === "all" && chats.map((x) => (
+
+          <UserChat name={x.user?.anonyxName} />
+        ))}
+
+        {optionChat === "group" && (
+          <p>Working on Group Chats(Coming soon)</p>
+        )}
       </div>
+
+
     </div>
   );
 };

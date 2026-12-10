@@ -24,14 +24,20 @@ const Dashboard = () => {
     };
   }, []);
 
-  const [note, setNote] = useState();
+  const [note, setNote] = useState("");
+  const [activeChat, setActiveChat] = useState(null)
+
+
+
+  // useEffect(()=>{
+  // },[])
 
   return (
     <div className="flex relative items-center justify-center h-screen p-5">
       <div className="flex items-stretch bg-[#EFF5F5] px-8 py-8 h-full rounded-2xl max-w-7xl max-h-[662px] overflow-hidden  w-full  mx-auto ">
         <Bar />
-        <ChatBox />
-        <ChatSection />
+        <ChatBox activeChat={activeChat} setActiveChat={setActiveChat} />
+        <ChatSection activeChat={activeChat} />
         <div className="h-full min-h-0 flex flex-col flex-1">
           <AddAccept />
         </div>
@@ -49,7 +55,7 @@ const Dashboard = () => {
                 </p>
               </div>
               <button
-                onClick={() => setNote(false)}
+                onClick={() => setNote("")}
                 className="border px-6 text-md rounded-md bg-white cursor-pointer py-1 font-[500] tracking-[1px]"
               >
                 Close
