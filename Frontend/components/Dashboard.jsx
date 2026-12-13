@@ -47,7 +47,7 @@ const Dashboard = () => {
         <div className="absolute inset-0 bg-black/70 z-200">
           <div>
             <div className="flex items-center justify-center gap-2 flex-col  h-screen ">
-              <div className="bg-white max-h-100 max-w-xl px-4 py-4 border  overflow-hidden rounded-2xl gap-2 overflow-y-auto">
+              <div className="bg-white min-w-100 min-h-50 max-h-100 max-w-xl px-4 py-4 border  overflow-hidden rounded-2xl gap-2 overflow-y-auto">
                 <span className="px-6 rounded-xl py-2 ">Request Note</span>
                 <p className="bg-[#EFF5F5] rounded-xl text-justify  py-2 px-3 my-2">
                   {note}

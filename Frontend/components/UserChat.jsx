@@ -1,10 +1,10 @@
 import React from "react";
 import img from "../src/data/images"
 
-const UserChat = ({ name, photo, active = false, unread = 0, onClick, lastMsg, time }) => {
+const UserChat = ({ name, photo=5, active = false, unread = 0, onClick, lastMsg, time }) => {
   return (
     <div className=" w-full mt-2">
-      <div onClick={onClick} className="flex cursor-pointer hover:bg-[#D6E3E6] py-3 rounded-2xl px-4 items-center justify-between ">
+      <div onClick={onClick} className={`flex cursor-pointer hover:bg-[#D6E3E6] py-3 rounded-2xl px-4 items-center justify-between ${active? "bg-[#D6E3E6]": ""}`}>
         <div className="flex gap-3 items-center ">
           <div className="h-13 w-13 overflow-hidden rounded-full">
             <img className="h-full w-full object-cover" src={img[photo]?.url} />

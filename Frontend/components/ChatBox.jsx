@@ -5,6 +5,7 @@ import UserChat from "./UserChat"
 import socket from "../src/lib/socket"
 import api from "../src/lib/api"
 
+const PUBLIC_CHAT = {_id :"public"}
 
 const ChatBox = ({ activeChat, setActiveChat }) => {
 
@@ -19,10 +20,30 @@ const ChatBox = ({ activeChat, setActiveChat }) => {
   }
 
   useEffect(() => {
+
+    // socket 
+    const refresh = () => {
+      chatRequest()
+      console.log("request accept")
+    }
+
+
     chatRequest()
-    socket.on("request_accepted", chatRequest)
-    return () => socket.off("request_accepted", chatRequest)
+    socket.on("request_accepted", refresh)
+    socket.on("connect", chatRequest)
+
+
+    return () => { 
+      socket.off("request_accepted", chatRequest)
+      socket.off("connect", chatRequest)
+
+     }
   }, [])
+
+
+  const chatChange=(chat)=>{
+    setActiveChat(activeChat?._id ===chat._id ? null : chat)
+  }
 
 
   return (
@@ -111,7 +132,7 @@ const ChatBox = ({ activeChat, setActiveChat }) => {
 
         {optionChat === "public" && (
 
-          <UserChat name={"Movie Chat"} photo={6} active={!activeChat} onClick={() => setActiveChat(null)} lastMsg={"14 members"} />
+          <UserChat onClick={()=>chatChange(PUBLIC_CHAT)} name={"Movie Chat"} photo={6} active={!activeChat}  lastMsg={"14 members"} />
         )}
 
         {optionChat === "all" && chats.length === 0 && (
@@ -123,7 +144,7 @@ const ChatBox = ({ activeChat, setActiveChat }) => {
 
         {optionChat === "all" && chats.map((x) => (
 
-          <UserChat key={x._id} name={x.user?.anonyxName} active={activeChat?._id === x._id} onClick={() => setActiveChat(x)} />
+          <UserChat  key={x._id} name={x.user?.anonyxName} active={activeChat?._id === x._id} onClick={() => chatChange(x)} />
         ))}
 
         {optionChat === "group" && (

@@ -16,7 +16,7 @@ import { useEmojiDataState } from "emoji-picker-react/primitives";
 import img from "../src/data/images";
 import socket from "../src/lib/socket";
 
-const ChatSection = () => {
+const ChatSection = ({ activeChat }) => {
   const [message, setMessage] = useState("");
   const [messages, setMessages] = useState([]);
   const [showEmoji, setShowEmoji] = useState(false);
@@ -24,45 +24,117 @@ const ChatSection = () => {
   const [notification, setNotification] = useState(false);
   const [fav, setFav] = useState(false);
 
+  const isPublicChat = activeChat?._id === "public"
   const bottomRef = useRef(null);
 
   const handleEmoji = (emojiIcon) => {
     setMessage((p) => p + emojiIcon.emoji);
   };
-  const handleSendMsg = () => {
-    if (!message.trim()) return;
 
-    socket.emit("send_message", {
-      message: message,
-    });
+  // sendmsg 
+  const handleSendMsg = () => {
+    if (!message.trim() || !activeChat) return;
+
+    if (isPublicChat) {
+
+      socket.emit("send_message", {
+        message: message,
+      });
+    } else {
+      socket.emit("send_chat_message", {
+        chatId: activeChat._id,
+        message: message
+      })
+    }
+
     setMessage("");
   };
 
+  // useEffect(() => {
+  //   const handlePublicMessages = (data) => {
+  //     setMessages(data);
+  //   };
+  //   const handleReceiveMsg = (data) => {
+  //     setMessages((p) => [...p, data]);
+  //   };
+  //   // const joinPublic=()=> socket.emit("join_public")
+
+  //   socket.on("public_messages", handlePublicMessages);
+  //   socket.on("receive_message", handleReceiveMsg);
+  //   // socket.on("connect", joinPublic);
+
+  //   // if (socket.connected) joinPublic();
+
+  //   return () => {
+  //     socket.off("public_messages", handlePublicMessages);
+  //     socket.off("receive_message", handleReceiveMsg);
+  //     // socket.off("connect" ,joinPublic)
+  //   };
+  // }, []);
+
   useEffect(() => {
-    const handlePublicMessages = (data) => {
-      setMessages(data);
-    };
-    const handleReceiveMsg = (data) => {
-      setMessages((p) => [...p, data]);
-    };
-    // const joinPublic=()=> socket.emit("join_public")
+    setMessages([])
 
-    socket.on("public_messages", handlePublicMessages);
-    socket.on("receive_message", handleReceiveMsg);
-    // socket.on("connect", joinPublic);
+    if (!activeChat) return
+    const publ = activeChat._id === "public"
 
-    // if (socket.connected) joinPublic();
+    if (publ) {
+      socket.emit("join_public")
+    } else {
+      socket.emit("load_chat", activeChat._id)
+    }
+
+    const publicMsges = (d) => {
+      if (publ) setMessages(d)
+    }
+    const publicMsg = (d) => {
+      if (publ) {
+        setMessages((p) => [...p, d])
+
+      }
+    }
+
+    const chatMsgs = ({ messages, chatId }) => {
+      if (!publ && chatId === activeChat._id) {
+        setMessages(messages)
+      }
+    }
+
+
+    const chatMsg = ({ chatId, message }) => {
+      if (!publ && chatId === activeChat._id) {
+        setMessages((p) => [...p, message])
+      }
+    }
+
+    socket.on("receive_chat_message", chatMsg)
+    socket.on("chat_messages", chatMsgs)
+    socket.on("receive_message", publicMsg)
+    socket.on("public_messages", publicMsges)
 
     return () => {
-      socket.off("public_messages", handlePublicMessages);
-      socket.off("receive_message", handleReceiveMsg);
-      // socket.off("connect" ,joinPublic)
-    };
-  }, []);
+      socket.off("receive_chat_message", chatMsg)
+      socket.off("chat_messages", chatMsgs)
+      socket.off("receive_message", publicMsg)
+      socket.off("public_messages", publicMsges)
+
+    }
+
+  }, [activeChat])
+
+
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
+
+  if (!activeChat) {
+    return (
+      <div className="flex w-120 rounded-2xl  items-center justify-center bg-white text-black/50 font-fira">
+        select to chat
+      </div>
+    )
+  }
 
   return (
     <div className="flex  overflow-hidden items-center gap-1  w-120  relative flex-col justify-between min-h-0 h-full">
@@ -73,7 +145,7 @@ const ChatSection = () => {
               <div className="h-10 w-10 overflow-hidden rounded-full">
                 <img className="h-full w-full object-cover" src={img[6].url} />
               </div>
-              <span>Jack</span>
+              <span>{isPublicChat ? "Movie Chat" : activeChat.user?.anonyxName}</span>
             </div>
             <div className="text-lg flex gap-2 bg-[#EFF5F5] text-black/50 px-3 py-2 rounded-2xl">
               <FontAwesomeIcon
@@ -101,15 +173,15 @@ const ChatSection = () => {
             return (
               <div
                 key={msg._id}
-                className={`flex flex-col  ${!isMe ? "items-start self-start" : "items-end self-end"}`}
+                className={`flex flex-col  ${!isMe && isPublicChat ? "items-start self-start" : "items-end self-end"}`}
               >
-                {!isMe && (
+                {!isMe  && (
                   <p className="text-[12px] px-2 py-1">
                     {msg.sender?.anonyxName || "user"}
                   </p>
                 )}
                 <p
-                  className={`px-4 font-fira py-2 rounded-2xl ${!isMe ? " text-black bg-[#F5F5F5]rounded-br-sm" : "text-black bg-[#EFF5F5] rounded-br-sm"} text-sm break-words`}
+                  className={`px-4 font-fira py-2 rounded-2xl ${!isMe  ? " text-black bg-[#F5F5F5]   rounded-br-sm" : "text-black bg-[#EFF5F5] rounded-br-sm"} text-sm break-words`}
                 >
                   {msg.message}
                 </p>

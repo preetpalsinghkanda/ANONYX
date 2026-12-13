@@ -77,7 +77,7 @@ const AddAccept = ({ setNote }) => {
 
 
     } catch (err) {
-      setErr(err.message)
+      setErr(err.response.data.msg)
     }
   }
 
@@ -98,7 +98,7 @@ const AddAccept = ({ setNote }) => {
       <div className="font-fira mb-4 font-[500] bg-white rounded-xl py-3 flex justify-evenly">
         <span
           onClick={() => setOption("add")}
-          className={`${option === "add" ? "bg-[#EFF5F5]" : ""} duration-300 transition-all cursor-pointer rounded-lg py-1 px-5`}
+          className={`${option === "add" ? "bg-[#EFF5F5]" : ""} duration-300 transition-all cursor-pointer rounded-lg py-1 whitespace-nowrap px-5`}
         >
           Add Chat
         </span>

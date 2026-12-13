@@ -17,6 +17,7 @@ const ChatRequest = require("./routes/request.js")
 
 //database
 const connectDataBase = require("./config/database");
+// const { default: socket } = require("../Frontend/src/lib/socket.js");
 
 const app = express();
 const server = http.createServer(app);
@@ -81,6 +82,7 @@ connectDataBase();
 
 app.set("io", SI)
 
+
 //test route !
 app.get("/", (req, res) => {
   res.status(200).json({
@@ -104,7 +106,8 @@ app.use("/request", ChatRequest)
 
 SI.on("connection", (socket) => {
   // console.log(socket.user.anonyxName, "connected");
-
+  
+  socket.join(`user:${socket.use._id}`)
 
   socket.on("join_public", async () => {
 
