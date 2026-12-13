@@ -113,7 +113,7 @@ const AddAccept = ({ setNote }) => {
       {option === "req" ? (
         <div className="overflow-y-auto flex gap-2 flex-col min-h-0">
           {/* <UserChat /> */}
-          {requests.length === 0 && (<p className="border flex items-center justify-center py-2">No requests found :(</p>)}
+          {requests.length === 0 && (<p className=" flex items-center justify-center py-2">No requests found :(</p>)}
 
           {requests.map((x) => (
 

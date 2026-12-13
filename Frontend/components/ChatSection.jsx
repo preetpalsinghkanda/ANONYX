@@ -48,6 +48,7 @@ const ChatSection = ({ activeChat }) => {
     }
 
     setMessage("");
+    setShowEmoji(false)
   };
 
   // useEffect(() => {
@@ -173,15 +174,15 @@ const ChatSection = ({ activeChat }) => {
             return (
               <div
                 key={msg._id}
-                className={`flex flex-col  ${!isMe && isPublicChat ? "items-start self-start" : "items-end self-end"}`}
+                className={`flex flex-col  ${!isMe ? "items-start self-start" : "items-end self-end"}`}
               >
-                {!isMe  && (
+                {!isMe && isPublicChat && (
                   <p className="text-[12px] px-2 py-1">
                     {msg.sender?.anonyxName || "user"}
                   </p>
                 )}
                 <p
-                  className={`px-4 font-fira py-2 rounded-2xl ${!isMe  ? " text-black bg-[#F5F5F5]   rounded-br-sm" : "text-black bg-[#EFF5F5] rounded-br-sm"} text-sm break-words`}
+                  className={`px-4 font-fira py-2 rounded-2xl ${!isMe ? " text-black bg-[#F5F5F5]   rounded-bl-sm" : "text-black bg-[#EFF5F5] rounded-br-sm"} text-sm break-words`}
                 >
                   {msg.message}
                 </p>

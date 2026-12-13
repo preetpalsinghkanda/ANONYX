@@ -106,8 +106,8 @@ app.use("/request", ChatRequest)
 
 SI.on("connection", (socket) => {
   // console.log(socket.user.anonyxName, "connected");
-  
-  socket.join(`user:${socket.use._id}`)
+
+  socket.join(`user:${socket.user._id}`)
 
   socket.on("join_public", async () => {
 
@@ -134,7 +134,7 @@ SI.on("connection", (socket) => {
   })
 
 
-  socket.on("send_message", async ({data}) => {
+  socket.on("send_message", async (data) => {
     try {
 
       const msgText = data.message?.trim()
@@ -163,6 +163,60 @@ SI.on("connection", (socket) => {
       console.log(err.message)
     }
   })
+
+  socket.on("load_chat", async (chatId) => {
+    try {
+      const chat = await Chats.findOne({
+
+        _id: chatId,
+        members: socket.user._id,
+      })
+
+      if (!chat) return
+
+      const msgs = await Message.find({ chat: chatId, chatType: "private" }).sort({ createdAt: -1 }).limit(100).populate("sender", "anonyxName")
+
+      socket.emit("chat_messages", { chatId, messages: msgs.reverse() })
+
+    } catch (err) {
+      console.log(err.message)
+    }
+  })
+
+  socket.on("send_chat_message", async ({ chatId, message }) => {
+    try {
+      const text = message?.trim()
+
+      if (!text || text.length > 990) return
+
+      const chat = await Chats.findOne({
+        _id: chatId,
+        members: socket.user._id,
+      })
+
+      if (!chat) return
+
+      const newMsg = await Message.create({
+        message: text,
+        chatType: "private",
+        chat: chatId,
+        sender: socket.user._id
+
+      })
+
+      await Chats.updateOne({ _id: chatId }, { $set: { updatedAt: new Date() } })
+
+      const savedMsg = await Message.findById(newMsg.id).populate("sender", "anonyxName")
+
+      chat.members.forEach((x) => {
+        SI.to(`user:${x}`).emit("receive_chat_message", { chatId, message: savedMsg })
+      })
+
+    } catch (err) {
+      console.log(err.message)
+    }
+  })
+
 
   socket.on("disconnect", () => {
     console.log(socket.user.anonyxName, "disconnect");
