@@ -1,7 +1,7 @@
 const express = require("express")
 const router = express.Router()
 const jwt = require("jsonwebtoken")
-const { myChats } = require("../controllers/chatController")
+const { myChats , myInfo , favToggle} = require("../controllers/chatController")
 const { searchCode, sendRequest, receiveRequest, handleRequest } = require("../controllers/requestController")
 
 const protect = (req, res, next) => {
@@ -33,6 +33,8 @@ router.get("/incoming", receiveRequest)
 router.get("/chats", myChats)
 router.put("/:id", handleRequest)
 router.post("/send", sendRequest)
+router.get("/me", myInfo)
+router.put("/fav/:chatId",favToggle)
 
 
 module.exports = router

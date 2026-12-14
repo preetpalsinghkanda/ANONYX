@@ -4,6 +4,8 @@ import ChatSection from "./ChatSection";
 import ChatBox from "./ChatBox";
 import socket from "../src/lib/socket";
 import AddAccept from "./AddAccept";
+import api from "../src/lib/api"
+
 
 const Dashboard = () => {
   useEffect(() => {
@@ -26,11 +28,32 @@ const Dashboard = () => {
 
   const [note, setNote] = useState("");
   const [activeChat, setActiveChat] = useState(null)
+  const [my, setmy] = useState(null)
+  const [fav, setFav] = useState([])
 
 
 
-  // useEffect(()=>{
-  // },[])
+  useEffect(() => {
+
+    api.get("/request/me").then((x) => {
+      setmy(x.data.user)
+      setFav((x.data.user.fav))
+    })
+
+    .catch((err)=>{console.log(err.message)})
+
+
+    const toggleFav = async (chatId) => {
+      try {
+        const response = await api.put(`/request/fav/${chatId}`);
+        setFav(response.data.fav.map(String))
+
+      } catch (x) {
+        console.log(x.message)
+      }
+    }
+
+  }, [])
 
   return (
     <div className="flex relative items-center justify-center h-screen p-5">

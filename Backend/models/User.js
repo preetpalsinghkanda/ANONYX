@@ -57,6 +57,12 @@ const userSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
+    fav : [
+      {
+        type : mongoose.Schema.Types.ObjectId ,
+        ref : "Chats"
+      }
+    ]
   },
 
   {

@@ -11,6 +11,8 @@ const chatSchema = new mongoose.Schema({
     required: true,
     unique: true,
   },
-});
 
-module.exports = mongoose.model("Chats" ,chatSchema);
+},
+  { timestamps: true },);
+
+module.exports = mongoose.model("Chats", chatSchema);
