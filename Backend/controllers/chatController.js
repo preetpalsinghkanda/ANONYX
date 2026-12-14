@@ -49,7 +49,7 @@ const favToggle =async( req, res)=>{
         const {chatId} = req.params
         // const
 
-        const chat = await Chats.findone({
+        const chat = await Chats.findOne({
             _id: chatId ,
             members : req.userId,
 
@@ -60,9 +60,9 @@ const favToggle =async( req, res)=>{
                 msg: "no chat found"
             })
         }
-        const my = User.findById(req.userId).select("fav")
+        const my = await User.findById(req.userId).select("fav")
 
-        const myFav = my.fav.some((id)=>String(id) === String(chatId))
+        const myFav = (my?.fav || []).some((id)=>String(id) === String(chatId))
 
         const updatedFav = await User.findByIdAndUpdate(
             req.userId,

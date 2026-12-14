@@ -57,10 +57,10 @@ const userSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
-    fav : [
+    fav: [
       {
-        type : mongoose.Schema.Types.ObjectId ,
-        ref : "Chats"
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Chats"
       }
     ]
   },

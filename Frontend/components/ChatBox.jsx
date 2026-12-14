@@ -4,10 +4,11 @@ import img from "../src/data/images";
 import UserChat from "./UserChat"
 import socket from "../src/lib/socket"
 import api from "../src/lib/api"
+import { faV } from "@fortawesome/free-solid-svg-icons";
 
-const PUBLIC_CHAT = {_id :"public"}
+const PUBLIC_CHAT = { _id: "public" }
 
-const ChatBox = ({ activeChat, setActiveChat }) => {
+const ChatBox = ({ activeChat, setActiveChat, me, favs }) => {
 
 
   const [optionChat, setOptionChat] = useState("all");
@@ -33,16 +34,16 @@ const ChatBox = ({ activeChat, setActiveChat }) => {
     socket.on("connect", chatRequest)
 
 
-    return () => { 
+    return () => {
       socket.off("request_accepted", chatRequest)
       socket.off("connect", chatRequest)
 
-     }
+    }
   }, [])
 
 
-  const chatChange=(chat)=>{
-    setActiveChat(activeChat?._id ===chat._id ? null : chat)
+  const chatChange = (chat) => {
+    setActiveChat(activeChat?._id === chat._id ? null : chat)
   }
 
 
@@ -67,13 +68,26 @@ const ChatBox = ({ activeChat, setActiveChat }) => {
           Favourite
         </h4>
 
-        <div className="flex gap-5  w-fit">
-          <div className="flex flex-col justify-center items-center">
-            <div className="h-13 w-13 rounded-full overflow-hidden ">
-              <img className="object-fill h-full w-full " src={img[2].url} />
-            </div>
-            <span className="text-[14px] font-[500]">Apple</span>
-          </div>
+        <div className="flex gap-5 w-full ">
+
+          {chats.filter((chat) =>
+            favs.includes(String(chat._id)))
+            .map((chat) => (
+              <div key={chat._id} className="flex flex-col justify-center items-center">
+                <div className="h-13 w-13 rounded-full overflow-hidden ">
+                  <img className="object-fill h-full w-full " src={img[2].url} />
+                </div>
+                <span className="text-[14px] font-[500]">{chat.user?.anonyxName}</span>
+              </div>
+
+            ))}
+
+          {
+            favs.length === 0 && (
+              <p className="text-center  w-full">No favourites</p>
+            )
+          }
+
         </div>
       </div>
 
@@ -111,7 +125,7 @@ const ChatBox = ({ activeChat, setActiveChat }) => {
 
         {optionChat === "public" && (
 
-          <UserChat onClick={()=>chatChange(PUBLIC_CHAT)} name={"Movie Chat"} photo={6} active={activeChat?._id === "public"}  lastMsg={"14 members"} />
+          <UserChat onClick={() => chatChange(PUBLIC_CHAT)} name={"Movie Chat"} photo={6} active={activeChat?._id === "public"} lastMsg={"14 members"} />
         )}
 
         {optionChat === "all" && chats.length === 0 && (
@@ -123,7 +137,7 @@ const ChatBox = ({ activeChat, setActiveChat }) => {
 
         {optionChat === "all" && chats.map((x) => (
 
-          <UserChat  key={x._id} name={x.user?.anonyxName} active={activeChat?._id === x._id} onClick={() => chatChange(x)} />
+          <UserChat key={x._id} name={x.user?.anonyxName} active={activeChat?._id === x._id} onClick={() => chatChange(x)} />
         ))}
 
         {optionChat === "group" && (

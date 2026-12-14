@@ -40,27 +40,25 @@ const Dashboard = () => {
       setFav((x.data.user.fav))
     })
 
-    .catch((err)=>{console.log(err.message)})
-
-
-    const toggleFav = async (chatId) => {
-      try {
-        const response = await api.put(`/request/fav/${chatId}`);
-        setFav(response.data.fav.map(String))
-
-      } catch (x) {
-        console.log(x.message)
-      }
-    }
-
+      .catch((err) => { console.log(err.message) })
   }, [])
+
+  const toggleFav = async (chatId) => {
+    try {
+      const response = await api.put(`/request/fav/${chatId}`);
+      setFav((response.data.fav || []).map(String))
+    } catch(x){
+      console.log(x.response?.data.msg)
+    }
+  }
+
 
   return (
     <div className="flex relative items-center justify-center h-screen p-5">
       <div className="flex items-stretch bg-[#EFF5F5] px-8 py-8 h-full rounded-2xl max-w-7xl max-h-[662px] overflow-hidden  w-full  mx-auto ">
         <Bar />
-        <ChatBox activeChat={activeChat} setActiveChat={setActiveChat} />
-        <ChatSection activeChat={activeChat} />
+        <ChatBox activeChat={activeChat} setActiveChat={setActiveChat} me={my} favs={fav} />
+        <ChatSection activeChat={activeChat} favs={fav} toggleFav={toggleFav} />
         <div className="h-full min-h-0 flex flex-col flex-1">
           <AddAccept setNote={setNote} />
         </div>

@@ -16,15 +16,16 @@ import { useEmojiDataState } from "emoji-picker-react/primitives";
 import img from "../src/data/images";
 import socket from "../src/lib/socket";
 
-const ChatSection = ({ activeChat }) => {
+const ChatSection = ({ activeChat, favs = [], toggleFav }) => {
   const [message, setMessage] = useState("");
   const [messages, setMessages] = useState([]);
   const [showEmoji, setShowEmoji] = useState(false);
 
   const [notification, setNotification] = useState(false);
-  const [fav, setFav] = useState(false);
+  // const [fav, setFav] = useState(false);
 
   const isPublicChat = activeChat?._id === "public"
+  const isFav = activeChat ? favs.includes(String(activeChat._id)) : false
   const bottomRef = useRef(null);
 
   const handleEmoji = (emojiIcon) => {
@@ -154,11 +155,11 @@ const ChatSection = ({ activeChat }) => {
                 className="cursor-pointer"
                 icon={notification ? faBellSolid : faBellRegular}
               />
-              <FontAwesomeIcon
-                onClick={() => setFav(!fav)}
+              {!isPublicChat && (<FontAwesomeIcon
+                onClick={() => toggleFav?.(activeChat._id)}
                 className="cursor-pointer"
-                icon={fav ? faStarSolid : faStarRegular}
-              />
+                icon={isFav ? faStarSolid : faStarRegular}
+              />)}
               <FontAwesomeIcon
                 className="cursor-pointer"
                 icon={faCircleExclamation}
