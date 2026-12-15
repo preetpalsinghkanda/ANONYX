@@ -11,6 +11,7 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 // import {}
 import GuestRoutes from "../components/GuestRoutes.jsx";
 import ProtectedRoutes from "../components/ProtectedRoutes.jsx";
+import Admin from "../components/Admin.jsx";
 // import {Toaster} from "react-hot-toast"
 
 const App = () => {

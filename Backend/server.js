@@ -74,7 +74,6 @@ app.use(cors(
   }
 ));
 
-
 app.use(express.json());
 
 //mongo connect
@@ -92,7 +91,7 @@ app.get("/", (req, res) => {
 });
 
 //admin routes
-app.use("/admin", adminRoutes);
+app.use("/api/admin", adminRoutes);
 
 
 
@@ -100,8 +99,6 @@ app.use("/admin", adminRoutes);
 app.use('/auth', authRoutes)
 
 app.use("/request", ChatRequest)
-
-
 
 
 SI.on("connection", (socket) => {

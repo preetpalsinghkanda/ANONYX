@@ -4,15 +4,22 @@ const genSecretPin = require("../utils/secretPin");
 
 const createUser = async (req, res) => {
   try {
-    const { realName, email, isVIP, description } = req.body;
+    const { realName, anonyxName, email, isVIP, description } = req.body;
     const secretCode = genSecretCode();
     const secretPin = genSecretPin();
+
+    // const 
+    if(!realName || !email || !description || !anonyxName){
+      return res.status(400).json({
+        msg : "Please fill all inputs"
+      })
+    }
 
     const alreadyUser = await User.findOne({ email });
 
     if (alreadyUser) {
       return res.status(400).json({
-        message: "user already in db",
+        message: "user already exist",
       });
     }
 
@@ -21,6 +28,7 @@ const createUser = async (req, res) => {
       realName,
       email,
       secretCode,
+      anonyxName,
       secretPin,
       isVIP,
       description,
@@ -45,4 +53,49 @@ const createUser = async (req, res) => {
   }
 };
 
-module.exports = { createUser };
+const allUser =async(req,res) =>{
+  try{
+    const users = await User.find({ role : "user"}).sort({createdAt : -1})
+
+    return res.status(200).json({
+      success: true,
+      users,
+    })
+
+  }catch(err){
+    return res.status(500).json({
+      msg : err.message
+    })
+  }
+}
+
+const deleteUser = async(req, res)=>{
+  try{
+
+    const {id} = req.params 
+
+    const user = await User.findOneAndDelete({
+
+      _id : id,
+      role :"user" 
+    })
+
+    if(!user){
+      return res.status(404).json({
+        msg: "user not found"
+      })
+    }
+
+    return res.status(200).json({
+      msg : "User Deleted!"
+    })
+
+  }catch(err){
+      return res.status(500).json({
+        msg : err.message
+      })
+  }
+}
+
+
+module.exports = { createUser , allUser ,  deleteUser};
