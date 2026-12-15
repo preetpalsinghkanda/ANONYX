@@ -38,7 +38,7 @@ const Dashboard = () => {
 
     api.get("/request/me").then((x) => {
       setmy(x.data.user)
-      setFav((x.data.user.fav))
+      setFav((x.data.user.fav || []).map(String))
     })
 
       .catch((err) => {toast.error(err.response.data.msg) })

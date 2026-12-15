@@ -83,6 +83,21 @@ const sendRequest = async (req, res) => {
             })
         }
 
+        const pendingReq = await chatRequestSchema.findOne(
+            {
+                from : me ,
+                to  : toId,
+                status : "pending"
+            }
+        )
+
+        if(pendingReq) {
+            return res.status(404).json({
+                msg : "request already sent!!"
+            })
+        }
+
+
 
 
         const request = await chatRequestSchema.create({

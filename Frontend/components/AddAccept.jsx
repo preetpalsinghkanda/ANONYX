@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { act, useEffect, useRef, useState } from "react";
 import UserChat from "./UserChat";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -6,6 +6,7 @@ import {
   faXmark,
   faCheck,
   faPlus,
+  faL,
 } from "@fortawesome/free-solid-svg-icons";
 import img from "../src/data/images";
 import api from "../src/lib/api"
@@ -22,6 +23,9 @@ const AddAccept = ({ setNote }) => {
 
   const [code, setCode] = useState("")
   const [noteText, setNoteText] = useState("")
+
+  const sendRef = useRef(false)
+  const [isSend , setIsSend] = useState(false)
 
   useEffect(() => {
 
@@ -61,7 +65,10 @@ const AddAccept = ({ setNote }) => {
 
   const handleSendRequest = async () => {
 
+    if(sendRef.current) return
+    sendRef.current = true
     setNoteShow(false)
+    setIsSend(true)
     try {
 
       const response = await api.post("/request/send", {
@@ -79,6 +86,9 @@ const AddAccept = ({ setNote }) => {
 
     } catch (err) {
       toast.error(err.response.data.msg)
+    }finally{
+      sendRef.current = false,
+      setIsSend(false)
     }
   }
 
@@ -86,12 +96,17 @@ const AddAccept = ({ setNote }) => {
     try {
 
       await api.put(`/request/${id}`, { action })
+
+      if(action === "accept"){
+        window.dispatchEvent(new Event("chats_updated"))
+      }
+
       setRequests((x) => x.filter((y) => y._id !== id))
 
       if (action === "accept") {
-        toast.success("Request Accepted :)")
+        toast.success("Request Accepted:)")
       } else {
-        toast.success("Request Rejected :(")
+        toast.success("Request Rejected:(")
       }
 
     } catch (err) {
@@ -198,7 +213,7 @@ const AddAccept = ({ setNote }) => {
 
                 <textarea onChange={(x) => setNoteText(x.target.value)} placeholder="write a note (It's optional)" className="rounded-xl resize-none outline-none  bg-white text-black px-2 py-1 text-sm tracking-[px] font-fira h-40" name="" id="" value={noteText}></textarea>
 
-                <button onClick={handleSendRequest} className="rounded-2xl cursor-pointer py-2 font-fira border bg-[#335d61] text-white">Send Request</button>
+                <button disabled={isSend} onClick={handleSendRequest} className="rounded-2xl cursor-pointer py-2 font-fira border bg-[#335d61] text-white">Send Request</button>
 
 
               </div>)}

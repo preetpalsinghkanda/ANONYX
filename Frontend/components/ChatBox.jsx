@@ -30,12 +30,18 @@ const ChatBox = ({ activeChat, setActiveChat, me, favs }) => {
 
 
     chatRequest()
+
+    //get accepted !
+    window.addEventListener("chats_updated", refresh)
+
     socket.on("request_accepted", refresh)
     socket.on("connect", chatRequest)
 
 
     return () => {
+      window.removeEventListener("chats_updated", refresh)
       socket.off("request_accepted", chatRequest)
+
       socket.off("connect", chatRequest)
 
     }
@@ -46,6 +52,7 @@ const ChatBox = ({ activeChat, setActiveChat, me, favs }) => {
     setActiveChat(activeChat?._id === chat._id ? null : chat)
   }
 
+  const favChats = chats.filter((chat)=>(favs || []).includes(String(chat._id)))
 
   return (
     <div className=" flex-col  pl-3 min-w-90 flex item-center ">
@@ -73,8 +80,8 @@ const ChatBox = ({ activeChat, setActiveChat, me, favs }) => {
           {chats.filter((chat) =>
             favs.includes(String(chat._id)))
             .map((chat) => (
-              <div key={chat._id} className="flex flex-col justify-center items-center">
-                <div className="h-13 w-13 rounded-full overflow-hidden ">
+              <div key={chat._id} onClick={() => chatChange(chat)} className="flex flex-col justify-center items-center">
+                <div className={`h-13 w-13 rounded-full overflow-hidden ${activeChat?._id === chat._id ? "outline-1 outline-[#ff5e00]" : ""}  `}>
                   <img className="object-fill h-full w-full " src={img[2].url} />
                 </div>
                 <span className="text-[14px] font-[500]">{chat.user?.anonyxName}</span>
@@ -83,8 +90,8 @@ const ChatBox = ({ activeChat, setActiveChat, me, favs }) => {
             ))}
 
           {
-            favs.length === 0 && (
-              <p className="text-center  w-full">No favourites</p>
+            favChats.length === 0  && (
+              <p className="text-center font-fira  w-full">No favourites</p>
             )
           }
 
