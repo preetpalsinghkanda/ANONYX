@@ -5,6 +5,7 @@ import UserChat from "./UserChat"
 import socket from "../src/lib/socket"
 import api from "../src/lib/api"
 import { faV } from "@fortawesome/free-solid-svg-icons";
+import toast from "react-hot-toast"
 
 const PUBLIC_CHAT = { _id: "public" }
 
@@ -17,7 +18,7 @@ const ChatBox = ({ activeChat, setActiveChat, me, favs }) => {
 
 
   const chatRequest = () => {
-    api.get("/request/chats").then((x) => setChats(x.data.chats)).catch((err) => console.log(err.message))
+    api.get("/request/chats").then((x) => setChats(x.data.chats)).catch((err) => toast.error(err.message))
   }
 
   useEffect(() => {
@@ -25,7 +26,6 @@ const ChatBox = ({ activeChat, setActiveChat, me, favs }) => {
     // socket 
     const refresh = () => {
       chatRequest()
-      console.log("request accept")
     }
 
 
@@ -54,9 +54,9 @@ const ChatBox = ({ activeChat, setActiveChat, me, favs }) => {
           <img className="h-full w-full object-fill" src={img[1].url} alt="" />
         </div>
         <div className="flex flex-col items-center">
-          <span className="text-[24px] font-fira font-bold">Jack Willson</span>
+          <span className="text-[24px] font-fira font-bold">{me?.anonyxName}</span>
           <span className="text-[16px] font-bold tracking-[5px] font-fira text-black/50  px-3 rounded-md bg-white">
-            BDGE5S
+            {me?.secretCode}
           </span>
         </div>
       </div>

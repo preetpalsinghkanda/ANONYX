@@ -58,13 +58,13 @@ const LoginPage = () => {
 
       socket.connect();
 
-      socket.once("connect", () => {
-        console.log("connected", socket.id);
-      });
+      // socket.once("connect", () => {
+      //   console.log("connected", socket.id);
+      // });
 
-      socket.once("connect_error", (err) => {
-        console.log("socket err", err.message);
-      });
+      // socket.once("connect_error", (err) => {
+      //   console.log("socket err", err.message);
+      // });
 
       navigate("/dashboard");
 

@@ -42,7 +42,7 @@ const Bar = () => {
         <FontAwesomeIcon className="text-black/70" icon={faGear} />
       </div>
 
-      <div className="text-[27px] flex items-center justify-center">
+      <div className="text-[27px] cursor-pointer flex items-center justify-center">
         <FontAwesomeIcon
           onClick={handleLogout}
           className="text-[black]"

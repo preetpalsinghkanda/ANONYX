@@ -5,13 +5,14 @@ import ChatBox from "./ChatBox";
 import socket from "../src/lib/socket";
 import AddAccept from "./AddAccept";
 import api from "../src/lib/api"
+import toast from "react-hot-toast"
 
 
 const Dashboard = () => {
   useEffect(() => {
     const joinPublic = () => {
       socket.emit("join_public");
-      console.log("Joined Public Chat Group!");
+      // console.log("Joined Public Chat Group!");
     };
 
     socket.on("connect", joinPublic);
@@ -40,15 +41,18 @@ const Dashboard = () => {
       setFav((x.data.user.fav))
     })
 
-      .catch((err) => { console.log(err.message) })
+      .catch((err) => {toast.error(err.response.data.msg) })
   }, [])
 
   const toggleFav = async (chatId) => {
     try {
       const response = await api.put(`/request/fav/${chatId}`);
       setFav((response.data.fav || []).map(String))
+
+      toast.success(fav.includes(String(chatId))? "Removed" : "Added" )
+
     } catch(x){
-      console.log(x.response?.data.msg)
+      toast.error(x.response?.data.msg)
     }
   }
 

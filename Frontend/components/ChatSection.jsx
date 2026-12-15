@@ -52,27 +52,6 @@ const ChatSection = ({ activeChat, favs = [], toggleFav }) => {
     setShowEmoji(false)
   };
 
-  // useEffect(() => {
-  //   const handlePublicMessages = (data) => {
-  //     setMessages(data);
-  //   };
-  //   const handleReceiveMsg = (data) => {
-  //     setMessages((p) => [...p, data]);
-  //   };
-  //   // const joinPublic=()=> socket.emit("join_public")
-
-  //   socket.on("public_messages", handlePublicMessages);
-  //   socket.on("receive_message", handleReceiveMsg);
-  //   // socket.on("connect", joinPublic);
-
-  //   // if (socket.connected) joinPublic();
-
-  //   return () => {
-  //     socket.off("public_messages", handlePublicMessages);
-  //     socket.off("receive_message", handleReceiveMsg);
-  //     // socket.off("connect" ,joinPublic)
-  //   };
-  // }, []);
 
   useEffect(() => {
     setMessages([])

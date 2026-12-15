@@ -114,7 +114,7 @@ SI.on("connection", (socket) => {
 
     try {
       await socket.join("public")
-      console.log(socket.user.anonyxName, "Just Joined public chat", socket.rooms.has("public"))
+      // console.log(socket.user.anonyxName, "Just Joined public chat", socket.rooms.has("public"))
 
       const msg = await Message.find({
         chatType: "public",

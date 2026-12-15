@@ -11,21 +11,22 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 // import {}
 import GuestRoutes from "../components/GuestRoutes.jsx";
 import ProtectedRoutes from "../components/ProtectedRoutes.jsx";
+// import {Toaster} from "react-hot-toast"
 
 const App = () => {
   // const mainContainer = useRef(null);
 
-  useEffect(() => {
-    api
-      .get("/")
-      .then((response) => console.log("backend:", response.data))
-      .catch((err) => console.log("err", err.message));
-  }, []);
+  // useEffect(() => {
+  //   api
+  //     .get("/")
+  //     .then((response) => console.log("backend:", response.data))
+  //     .catch((err) => console.log("err", err.message));
+  // }, []);
 
   return (
     <BrowserRouter>
       <div className="h-screen w-full overflow-hidden">
-        <Toaster position="top-right" />
+        <Toaster position="top-center" />
 
         <Routes>
           <Route element={<GuestRoutes />}>

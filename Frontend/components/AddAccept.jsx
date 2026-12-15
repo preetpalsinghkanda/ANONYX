@@ -10,6 +10,7 @@ import {
 import img from "../src/data/images";
 import api from "../src/lib/api"
 import socket from "../src/lib/socket"
+import toast from "react-hot-toast"
 
 const AddAccept = ({ setNote }) => {
   const [option, setOption] = useState("add");
@@ -24,11 +25,12 @@ const AddAccept = ({ setNote }) => {
 
   useEffect(() => {
 
-    api.get("/request/incoming").then((x) => setRequests(x.data.requests)).catch((err) => console.log(err.message))
+    api.get("/request/incoming").then((x) => setRequests(x.data.requests)).catch((err) => toast.error(err.response.data.msg))
 
 
     const handleNewRequest = (x) => {
       setRequests((y) => [x, ...y])
+      toast("new request!")
     }
 
     socket.on("new_request", handleNewRequest)
@@ -44,31 +46,30 @@ const AddAccept = ({ setNote }) => {
     setNoteShow(false)
     setErr("")
 
-    if (!code.trim()) return console.log("enter code please!")
+    if (!code.trim()) return toast.error("enter code please!")
 
     try {
       const response = await api.get(`/request/search/${code.trim()}`)
       setResult(response.data.user)
+      toast.success("User Found :>")
 
     } catch (err) {
-      setErr(err.response.data.msg)
+      toast.error(err.response.data.msg)
 
     }
   }
 
   const handleSendRequest = async () => {
 
-
     setNoteShow(false)
-
-
-
     try {
 
       const response = await api.post("/request/send", {
         toId: result._id,
         note: noteText,
       })
+
+      toast.success("Request sent!")
 
       setErr(response.data.msg)
       setNoteText("")
@@ -77,7 +78,7 @@ const AddAccept = ({ setNote }) => {
 
 
     } catch (err) {
-      setErr(err.response.data.msg)
+      toast.error(err.response.data.msg)
     }
   }
 
@@ -87,8 +88,14 @@ const AddAccept = ({ setNote }) => {
       await api.put(`/request/${id}`, { action })
       setRequests((x) => x.filter((y) => y._id !== id))
 
+      if (action === "accept") {
+        toast.success("Request Accepted :)")
+      } else {
+        toast.success("Request Rejected :(")
+      }
+
     } catch (err) {
-      console.log(err.message)
+      toast.error(err.response.data.msg)
     }
   }
 
