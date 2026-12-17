@@ -6,7 +6,7 @@ const authMiddleware = require("../middleware/authMiddleware");
 const adminMiddleware = require("../middleware/adminMiddleware")
 
 router.post("/create", authMiddleware, adminMiddleware, createUser);
-router.post("/users", authMiddleware, adminMiddleware, allUser)
+router.get("/users", authMiddleware, adminMiddleware, allUser)
 router.delete("/user/:id", authMiddleware, adminMiddleware, deleteUser)
 
 module.exports = router;
