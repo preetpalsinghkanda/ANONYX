@@ -116,8 +116,8 @@ const AddAccept = ({ setNote }) => {
 
 
   return (
-    <div className=" pl-5 flex flex-col h-full mon-h-0   flex-1 ">
-      <div className="font-fira mb-4 font-[500] bg-white rounded-xl py-3 flex justify-evenly">
+    <div className=" pl-5 flex w-full  flex-1 flex-col h-full min-h-0    ">
+      <div className="font-fira  mb-4 font-[500] bg-white  rounded-xl py-3  shrink-0  flex justify-evenly">
         <span
           onClick={() => setOption("add")}
           className={`${option === "add" ? "bg-[#EFF5F5]" : ""} duration-300 transition-all cursor-pointer rounded-lg py-1 whitespace-nowrap px-5`}
@@ -126,14 +126,14 @@ const AddAccept = ({ setNote }) => {
         </span>
         <span
           onClick={() => setOption("req")}
-          className={` ${option === "req" ? "bg-[#EFF5F5]" : ""} py-1 px-5 rounded-lg  duration-300 transition-all cursor-pointer`}
+          className={` ${option === "req" ? "bg-[#EFF5F5]" : ""} py-1 px-5 rounded-lg  whitespace-nowrap  duration-300 transition-all cursor-pointer`}
         >
           Request <span className="text-red-500">{requests.length > 0 && requests.length}</span>
         </span>
       </div>
 
       {option === "req" ? (
-        <div className="overflow-y-auto flex gap-2 flex-col min-h-0">
+        <div className="overflow-y-auto flex gap-2 flex-col  min-h-0 flex-1 min-w-0">
           {/* <UserChat /> */}
           {requests.length === 0 && (<p className=" flex items-center justify-center py-2">No requests found :(</p>)}
 

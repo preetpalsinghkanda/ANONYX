@@ -33,6 +33,8 @@ const Dashboard = () => {
   const [my, setmy] = useState(null)
   const [fav, setFav] = useState([])
 
+  const [bar, setBar] = useState("msg")
+
 
 
   useEffect(() => {
@@ -42,7 +44,7 @@ const Dashboard = () => {
       setFav((x.data.user.fav || []).map(String))
     })
 
-      .catch((err) => {toast.error(err.response.data.msg) })
+      .catch((err) => { toast.error(err.response.data.msg) })
   }, [])
 
   const toggleFav = async (chatId) => {
@@ -50,9 +52,9 @@ const Dashboard = () => {
       const response = await api.put(`/request/fav/${chatId}`);
       setFav((response.data.fav || []).map(String))
 
-      toast.success(fav.includes(String(chatId))? "Removed" : "Added" )
+      toast.success(fav.includes(String(chatId)) ? "Removed" : "Added")
 
-    } catch(x){
+    } catch (x) {
       toast.error(x.response?.data.msg)
     }
   }
@@ -61,15 +63,17 @@ const Dashboard = () => {
   return (
     <div className="flex relative items-center justify-center h-screen p-5">
       <div className="flex items-stretch bg-[#EFF5F5] px-8 py-8 h-full rounded-2xl max-w-7xl max-h-[662px] overflow-hidden  w-full  mx-auto ">
-        <Bar />
-        {/* <ChatBox activeChat={activeChat} setActiveChat={setActiveChat} me={my} favs={fav} />
-        <ChatSection activeChat={activeChat} favs={fav} toggleFav={toggleFav} />
-        <div className="h-full min-h-0 flex flex-col flex-1">
-          <AddAccept setNote={setNote} />
-        </div> */}
+        <Bar bar={bar} setBar={setBar} role={my?.role} />
 
+        {bar === "msg" && (<div className="flex flex-1 min-w-0 w-full">
+          <ChatBox activeChat={activeChat} setActiveChat={setActiveChat} me={my} favs={fav} />
+          <ChatSection activeChat={activeChat} favs={fav} toggleFav={toggleFav} />
+          <div className="h-full min-h-0 flex flex-col flex-1">
+            <AddAccept setNote={setNote} />
+          </div> </div>)
+        }
 
-        <Admin/>
+        {bar === "admin" && <Admin />}
       </div>
 
       {note && (

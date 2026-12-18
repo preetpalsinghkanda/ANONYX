@@ -10,7 +10,7 @@ const UserChat = ({ name, photo = 5, active = false, unread = 0, onClick, lastMs
             <img className="h-full w-full object-cover" src={img[photo]?.url} />
           </div>
           <div>
-            <span className="text-[700] font-fira">{name}</span>
+            <span className={`text-[700] ${name==="Deleted"? "text-red-400": ""} font-fira`}>{name}</span>
             <p className="text-black/70">{lastMsg}</p>
           </div>
         </div>

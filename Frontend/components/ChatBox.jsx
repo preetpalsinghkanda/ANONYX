@@ -84,7 +84,7 @@ const ChatBox = ({ activeChat, setActiveChat, me, favs }) => {
                 <div className={`h-13 w-13 rounded-full overflow-hidden ${activeChat?._id === chat._id ? "outline-1 outline-[#ff5e00]" : ""}  `}>
                   <img className="object-fill h-full w-full " src={img[2].url} />
                 </div>
-                <span className="text-[14px] font-[500]">{chat.user?.anonyxName}</span>
+                <span className="text-[14px] font-[500]">{chat.user?.anonyxName || "Deleted"}</span>
               </div>
 
             ))}
@@ -144,7 +144,7 @@ const ChatBox = ({ activeChat, setActiveChat, me, favs }) => {
 
         {optionChat === "all" && chats.map((x) => (
 
-          <UserChat key={x._id} name={x.user?.anonyxName} active={activeChat?._id === x._id} onClick={() => chatChange(x)} />
+          <UserChat key={x._id} name={x.user?.anonyxName || "Deleted"} active={activeChat?._id === x._id} onClick={() => chatChange(x)} />
         ))}
 
         {optionChat === "group" && (
