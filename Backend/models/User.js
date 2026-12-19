@@ -53,6 +53,10 @@ const userSchema = new mongoose.Schema(
       required: true,
       default: false,
     },
+    pic: {
+        type: String,
+        default : "",
+    },
     description: {
       type: String,
       required: true,

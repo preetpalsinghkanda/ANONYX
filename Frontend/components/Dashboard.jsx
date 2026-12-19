@@ -7,6 +7,7 @@ import AddAccept from "./AddAccept";
 import api from "../src/lib/api"
 import toast from "react-hot-toast"
 import Admin from "./Admin";
+import Setting from "./Setting"
 
 
 const Dashboard = () => {
@@ -72,7 +73,7 @@ const Dashboard = () => {
             <AddAccept setNote={setNote} />
           </div> </div>)
         }
-
+          {bar === "setting" && <Setting/>}
         {bar === "admin" && <Admin />}
       </div>
 
