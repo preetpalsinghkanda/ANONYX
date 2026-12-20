@@ -1,4 +1,5 @@
-import React from 'react'
+// import React from 'react'
+const multer = require("multer")
 const storage = multer.memoryStorage()
 
 const upload = multer({
@@ -12,4 +13,4 @@ const upload = multer({
     }
 })
 
-module.exports = multer
+module.exports = upload

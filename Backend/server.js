@@ -12,6 +12,7 @@ const adminRoutes = require("./routes/admin.js");
 const authRoutes = require('./routes/auth.js')
 const Chats = require("./models/Chats.js")
 const ChatRequest = require("./routes/request.js")
+const profileRoute = require("./routes/profilePic.js")
 
 // const code = require("./utils/secretPin");
 
@@ -99,6 +100,8 @@ app.use("/api/admin", adminRoutes);
 app.use('/auth', authRoutes)
 
 app.use("/request", ChatRequest)
+
+app.use("/api",profileRoute)
 
 
 SI.on("connection", (socket) => {
