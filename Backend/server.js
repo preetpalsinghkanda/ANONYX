@@ -1,5 +1,6 @@
 const express = require("express");
 require("dotenv").config();
+
 const { Server } = require("socket.io");
 const http = require("http");
 const cors = require("cors");
@@ -120,7 +121,7 @@ SI.on("connection", (socket) => {
         chatType: "public",
       }).sort({
         createdAt: -1
-      }).limit(100).populate("sender", "anonyxName")
+      }).limit(100).populate("sender", "anonyxName pic")
 
       msg.reverse()
 
@@ -151,7 +152,7 @@ SI.on("connection", (socket) => {
       })
 
       // console.log("mst saved", newMsg._id)
-      const savedMessage = await Message.findById(newMsg._id).populate("sender", "anonyxName")
+      const savedMessage = await Message.findById(newMsg._id).populate("sender", "anonyxName pic")
 
 
 
@@ -174,7 +175,7 @@ SI.on("connection", (socket) => {
 
       if (!chat) return
 
-      const msgs = await Message.find({ chat: chatId, chatType: "private" }).sort({ createdAt: -1 }).limit(100).populate("sender", "anonyxName")
+      const msgs = await Message.find({ chat: chatId, chatType: "private" }).sort({ createdAt: -1 }).limit(100).populate("sender", "anonyxName pic")
 
       socket.emit("chat_messages", { chatId, messages: msgs.reverse() })
 
@@ -206,7 +207,7 @@ SI.on("connection", (socket) => {
 
       await Chats.updateOne({ _id: chatId }, { $set: { updatedAt: new Date() } })
 
-      const savedMsg = await Message.findById(newMsg.id).populate("sender", "anonyxName")
+      const savedMsg = await Message.findById(newMsg.id).populate("sender", "anonyxName pic")
 
       chat.members.forEach((x) => {
         SI.to(`user:${x}`).emit("receive_chat_message", { chatId, message: savedMsg })
@@ -216,7 +217,6 @@ SI.on("connection", (socket) => {
       console.log(err.message)
     }
   })
-
 
   socket.on("disconnect", () => {
     console.log(socket.user.anonyxName, "disconnect");

@@ -33,14 +33,16 @@ const profilePic = async (req, res) => {
         }
 
         res.status(200).json({
-            msg:"profile picture updated!",user
+            msg:"profile pic updated!",user
         })
 
-
-
     } catch (err) {
+
+        console.log(err)
+
         res.status(500).json({
-            msg: "img upload fail"
+            // msg: "img upload fail"
+            msg : err.message
         })
     }
 }
