@@ -7,7 +7,7 @@ import api from "../src/lib/api"
 import { faV } from "@fortawesome/free-solid-svg-icons";
 import toast from "react-hot-toast"
 
-const PUBLIC_CHAT = { _id: "public" }
+const PUBLIC_CHAT = { _id: "public", pic : "https://i.pinimg.com/1200x/ca/1b/29/ca1b2912c489f7aca87606f025498689.jpg",name : "Movie Chat" }
 
 const ChatBox = ({ activeChat, setActiveChat, me, favs }) => {
 
@@ -58,7 +58,7 @@ const ChatBox = ({ activeChat, setActiveChat, me, favs }) => {
     <div className=" flex-col  pl-3 min-w-90 flex item-center ">
       <div className="flex py-6 flex-col gap-2 items-center">
         <div className="rounded-full overflow-hidden   h-25 w-25">
-          <img className="h-full w-full object-fill" src={img[1].url} alt="" />
+          <img className="h-full w-full object-cover" src={me?.pic} alt="" />
         </div>
         <div className="flex flex-col items-center">
           <span className="text-[24px] font-fira font-bold">{me?.anonyxName}</span>
@@ -82,7 +82,7 @@ const ChatBox = ({ activeChat, setActiveChat, me, favs }) => {
             .map((chat) => (
               <div key={chat._id} onClick={() => chatChange(chat)} className="flex flex-col justify-center items-center">
                 <div className={`h-13 w-13 rounded-full overflow-hidden ${activeChat?._id === chat._id ? "outline-1 outline-[#ff5e00]" : ""}  `}>
-                  <img className="object-fill h-full w-full " src={img[2].url} />
+                  <img className="object-cover h-full w-full " src={chat?.user?.pic} />
                 </div>
                 <span className="text-[14px] font-[500]">{chat.user?.anonyxName || "Deleted"}</span>
               </div>
@@ -132,7 +132,7 @@ const ChatBox = ({ activeChat, setActiveChat, me, favs }) => {
 
         {optionChat === "public" && (
 
-          <UserChat onClick={() => chatChange(PUBLIC_CHAT)} name={"Movie Chat"} photo={6} active={activeChat?._id === "public"} lastMsg={"14 members"} />
+          <UserChat pic={PUBLIC_CHAT.pic} onClick={() => chatChange(PUBLIC_CHAT)} name={PUBLIC_CHAT.name}  active={activeChat?._id === "public"} lastMsg={"14 members"} />
         )}
 
         {optionChat === "all" && chats.length === 0 && (
@@ -144,7 +144,7 @@ const ChatBox = ({ activeChat, setActiveChat, me, favs }) => {
 
         {optionChat === "all" && chats.map((x) => (
 
-          <UserChat key={x._id} name={x.user?.anonyxName || "Deleted"} active={activeChat?._id === x._id} onClick={() => chatChange(x)} />
+          <UserChat pic={x?.user?.pic} key={x._id} name={x.user?.anonyxName || "Deleted"} active={activeChat?._id === x._id} onClick={() => chatChange(x)} />
         ))}
 
         {optionChat === "group" && (

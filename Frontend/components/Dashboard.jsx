@@ -61,6 +61,27 @@ const Dashboard = () => {
   }
 
 
+  const deleteChat = async (chatId) => {
+    try {
+
+      // if()
+      const x = await api.delete(`/chat/${chatId}`)
+
+      setFav((p) => p.filter((id) => String(id) !== String(chatId))
+      )
+      if (String(activeChat?._id) === String(chatId)) {
+        setActiveChat(null)
+      }
+
+      window.dispatchEvent(new Event("chats_updated"))
+
+      toast.success("Chat Deleted!")
+
+    } catch (err) {
+      toast.error(err.response.data.message)
+    }
+  }
+
   return (
     <div className="flex relative items-center justify-center h-screen p-5">
       <div className="flex items-stretch bg-[#EFF5F5] px-8 py-8 h-full rounded-2xl max-w-7xl max-h-[662px] overflow-hidden  w-full  mx-auto ">
@@ -68,12 +89,12 @@ const Dashboard = () => {
 
         {bar === "msg" && (<div className="flex flex-1 min-w-0 w-full">
           <ChatBox activeChat={activeChat} setActiveChat={setActiveChat} me={my} favs={fav} />
-          <ChatSection activeChat={activeChat} favs={fav} toggleFav={toggleFav} />
+          <ChatSection activeChat={activeChat} deleteChat={deleteChat} favs={fav} toggleFav={toggleFav} />
           <div className="h-full min-h-0 flex flex-col flex-1">
             <AddAccept setNote={setNote} />
           </div> </div>)
         }
-          {bar === "setting" && <Setting/>}
+        {bar === "setting" && <Setting />}
         {bar === "admin" && <Admin />}
       </div>
 

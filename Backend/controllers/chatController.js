@@ -82,4 +82,39 @@ const favToggle =async( req, res)=>{
     }
 }
 
-module.exports = { myChats, myInfo , favToggle }
+const deleteChat= async(req,res)=>{
+    try{
+
+        const {chatId} = req.params
+
+        const chat = await Chats.findOneAndDelete({
+            _id : chatId,
+            members: req.userId,
+            
+        })
+
+        if(!chat){
+            return res.status(404).json({
+                msg : "Chat doesn't exist"
+            })
+        }
+
+        // const
+        await User.findOneAndUpdate(req.userId,{
+            $pull :{fav: chatId}
+        })
+
+        return res.status(200).json({
+            msg: "Chat Deleted :>"
+        })
+
+
+    }catch(err){
+        return res.status(500).json({
+            msg : err.message
+        })
+
+    }
+}
+
+module.exports = { myChats, myInfo , deleteChat , favToggle }

@@ -144,7 +144,7 @@ const AddAccept = ({ setNote }) => {
                 <div className=" border rounded-full h-13 w-13 overflow-hidden ">
                   <img
                     className="overflow-hidden object-cover w-full h-full"
-                    src={img[4].url}
+                    src={x.from.pic}
                     alt=""
                   />
                 </div>
@@ -192,7 +192,7 @@ const AddAccept = ({ setNote }) => {
                   <div className="  rounded-full h-13 w-13 overflow-hidden ">
                     <img
                       className="overflow-hidden object-cover w-full h-full"
-                      src={img[4].url}
+                      src={result.pic}
                       alt=""
                     />
                   </div>

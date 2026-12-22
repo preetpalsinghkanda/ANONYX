@@ -61,7 +61,7 @@ const Setting = () => {
       setProfilePic(r.data.user.pic)
       setSelectPic(null)
 
-      toast.success("pic updated!", { id: picToast })
+      toast.success("pic updated!" , {id: picToast})
 
     } catch (err) {
       toast.error(err.response.data.msg)

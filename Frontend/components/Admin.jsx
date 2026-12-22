@@ -125,7 +125,7 @@ const Admin = () => {
                         {users.map((user) => (
                             <div className=" px-6 rounded-2xl border-2 relative flex border-black/15">
                                 <div>
-                                    <UserChat name={user.anonyxName} />
+                                    <UserChat pic={user.pic} name={user.anonyxName} />
                                     <div className="flex text-center font-bold flex-col">{user.realName} - {user.email}
 
                                     </div>

@@ -10,13 +10,14 @@ import {
 import {
   faStar as faStarRegular,
   faBell as faBellRegular,
+  faTrashCan,
 } from "@fortawesome/free-regular-svg-icons";
 import EmojiPicker from "emoji-picker-react";
 import { useEmojiDataState } from "emoji-picker-react/primitives";
 import img from "../src/data/images";
 import socket from "../src/lib/socket";
 
-const ChatSection = ({ activeChat, favs = [], toggleFav }) => {
+const ChatSection = ({ activeChat,currentUser, favs = [], toggleFav , deleteChat, }) => {
   const [message, setMessage] = useState("");
   const [messages, setMessages] = useState([]);
   const [showEmoji, setShowEmoji] = useState(false);
@@ -51,6 +52,15 @@ const ChatSection = ({ activeChat, favs = [], toggleFav }) => {
     setMessage("");
     setShowEmoji(false)
   };
+
+
+  const handleDelete =()=>{
+    
+    if(isPublicChat) return 
+    // try{}
+
+    deleteChat?.(activeChat._id)
+  }
 
 
   useEffect(() => {
@@ -124,9 +134,9 @@ const ChatSection = ({ activeChat, favs = [], toggleFav }) => {
           <div className="flex   text-2xl font-fira items-center justify-between">
             <div className="font-[500] flex items-center gap-2  ">
               <div className="h-10 w-10 overflow-hidden rounded-full">
-                <img className="h-full w-full object-cover" src={img[6].url} />
+                <img className="h-full w-full object-cover" src={isPublicChat ?  activeChat.pic : activeChat.user?.pic} />
               </div>
-              <span>{isPublicChat ? "Movie Chat" : activeChat.user?.anonyxName}</span>
+              <span>{isPublicChat ? "Movie Chat" : activeChat.user?.anonyxName || "Deleted"}</span>
             </div>
             <div className="text-lg flex gap-2 bg-[#EFF5F5] text-black/50 px-3 py-2 rounded-2xl">
               <FontAwesomeIcon
@@ -143,6 +153,8 @@ const ChatSection = ({ activeChat, favs = [], toggleFav }) => {
                 className="cursor-pointer"
                 icon={faCircleExclamation}
               />
+
+             { !isPublicChat &&  <FontAwesomeIcon onClick={handleDelete} className="cursor-pointer hover:text-[red]" icon={faTrashCan} />}
             </div>
           </div>
         </div>
