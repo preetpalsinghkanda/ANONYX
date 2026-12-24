@@ -58,13 +58,6 @@ const LoginPage = () => {
 
       socket.connect();
 
-      // socket.once("connect", () => {
-      //   console.log("connected", socket.id);
-      // });
-
-      // socket.once("connect_error", (err) => {
-      //   console.log("socket err", err.message);
-      // });
 
       navigate("/dashboard");
 
@@ -77,15 +70,17 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="flex relative bg-[#14141413] items-center justify-center h-screen">
+    <div className="flex relative bg-[#14141413] items-center overflow-hidden w-full justify-center min-h-screen">
+
+      {/* <div className="relative"></div> */}
       <span className="font-extrabold anonyx [-webkit-text-stroke:4px_white] rotate-[270deg] absolute left-40 font-modak text-[8rem]">
         ANONYX
       </span>
       <div
         style={{ boxShadow: "0px 5px 50px 10px #00000033" }}
-        className=" bo bg-white p-2  rounded-4xl flex"
+        className="  bg-white p-2   rounded-4xl flex"
       >
-        <div className="h-150 relative w-120">
+        <div className="h-150 relative  w-120">
           <img
             className="h-full w-full rounded-4xl object-cover"
             src={randomImg.url}
@@ -96,7 +91,7 @@ const LoginPage = () => {
           </span>
         </div>
 
-        <div className="py-8 relative  px-18">
+        <div className="py-8 max-w-100  relative  px-18">
           <h2 className="text-center font-modak text-5xl font">Welcome</h2>
           <form action="" onSubmit={handleLogin}>
             <div className="">
@@ -140,9 +135,9 @@ const LoginPage = () => {
               </div>
 
               <div className=" text-end">
-                <span className="text-xs font-medium">
-                  Forgot <span className="text-[#EB4338]">CODE</span> or{" "}
-                  <span className="text-[#EB4338]">PIN</span>?
+                <span onClick={() => navigate("/forget")} className="text-xs font-medium">
+                  Forget <span className="cursor-pointer text-[#EB4338]">CODE</span> or{" "}
+                  <span onClick={() => navigate("/forget")} className="text-[#EB4338] cursor-pointer">PIN</span>?
                 </span>
               </div>
               <button
@@ -183,13 +178,15 @@ const LoginPage = () => {
           </div>
 
           <div className="text-center   left-0  w-full absolute  bottom-8">
-            <span className="text-sm font-fira">
+            {/* <span className="text-sm font-fira">
               Don't have an account?{" "}
               <span className="text-[#EB4338]">Request now</span>
-            </span>
+            </span> */}
           </div>
         </div>
       </div>
+
+
     </div>
   );
 };

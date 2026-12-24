@@ -12,17 +12,12 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import GuestRoutes from "../components/GuestRoutes.jsx";
 import ProtectedRoutes from "../components/ProtectedRoutes.jsx";
 import Admin from "../components/Admin.jsx";
+import Forget from "../components/Forget.jsx";
 // import {Toaster} from "react-hot-toast"
 
 const App = () => {
-  // const mainContainer = useRef(null);
+  
 
-  // useEffect(() => {
-  //   api
-  //     .get("/")
-  //     .then((response) => console.log("backend:", response.data))
-  //     .catch((err) => console.log("err", err.message));
-  // }, []);
 
   return (
     <BrowserRouter>
@@ -37,6 +32,8 @@ const App = () => {
           <Route element={<ProtectedRoutes />}>
             <Route path="/dashboard" element={<Dashboard />} />
           </Route>
+
+            <Route path="/forget" element={<Forget/>}/>
 
           <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>
