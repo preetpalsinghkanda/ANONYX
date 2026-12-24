@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import Login from "../components/Login.jsx";
+import Login from "../components/login.jsx";
 import LoginPage from "../components/LoginPage.jsx";
 import LoginScreen from "../components/LoginScreen.jsx";
 import gsap from "gsap";
