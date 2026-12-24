@@ -43,31 +43,31 @@ const myInfo = async (req, res) => {
     }
 }
 
-const favToggle =async( req, res)=>{
-    try{
+const favToggle = async (req, res) => {
+    try {
 
-        const {chatId} = req.params
+        const { chatId } = req.params
         // const
 
         const chat = await Chats.findOne({
-            _id: chatId ,
-            members : req.userId,
+            _id: chatId,
+            members: req.userId,
 
         })
 
-        if(!chat){
+        if (!chat) {
             return res.status(404).json({
                 msg: "no chat found"
             })
         }
         const my = await User.findById(req.userId).select("fav")
 
-        const myFav = (my?.fav || []).some((id)=>String(id) === String(chatId))
+        const myFav = (my?.fav || []).some((id) => String(id) === String(chatId))
 
         const updatedFav = await User.findByIdAndUpdate(
             req.userId,
-            myFav? {$pull : {fav : chatId}} : {$addToSet : {fav : chatId}},
-            {new : true}
+            myFav ? { $pull: { fav: chatId } } : { $addToSet: { fav: chatId } },
+            { new: true }
         ).select("fav")
 
 
@@ -75,46 +75,50 @@ const favToggle =async( req, res)=>{
             fav: updatedFav.fav
         })
 
-    }catch(err){
+    } catch (err) {
         return res.status(500).json({
-            msg : err.message
+            msg: err.message
         })
     }
 }
 
-const deleteChat= async(req,res)=>{
-    try{
+const deleteChat = async (req, res) => {
+    try {
 
-        const {chatId} = req.params
+        const { chatId } = req.params
 
         const chat = await Chats.findOneAndDelete({
-            _id : chatId,
+            _id: chatId,
             members: req.userId,
-            
+
         })
 
-        if(!chat){
+        if (!chat) {
             return res.status(404).json({
-                msg : "Chat doesn't exist"
+                msg: "Chat doesn't exist"
             })
         }
 
         // const
-        await User.findOneAndUpdate(req.userId,{
-            $pull :{fav: chatId}
-        })
+        await User.updateMany(
+            { _id: { $in: chat.members } },
+            { $pull: { fav: chatId } }
+        )
 
         return res.status(200).json({
             msg: "Chat Deleted :>"
         })
 
 
-    }catch(err){
+    } catch (err) {
         return res.status(500).json({
-            msg : err.message
+            msg: err.message
+
         })
+
+
 
     }
 }
 
-module.exports = { myChats, myInfo , deleteChat , favToggle }
+module.exports = { myChats, myInfo, deleteChat, favToggle }

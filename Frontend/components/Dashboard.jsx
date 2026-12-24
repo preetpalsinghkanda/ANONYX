@@ -65,7 +65,9 @@ const Dashboard = () => {
     try {
 
       // if()
-      const x = await api.delete(`/chat/${chatId}`)
+      await api.delete(`/request/chat/${chatId}`)
+
+    
 
       setFav((p) => p.filter((id) => String(id) !== String(chatId))
       )
@@ -78,7 +80,8 @@ const Dashboard = () => {
       toast.success("Chat Deleted!")
 
     } catch (err) {
-      toast.error(err.response.data.message)
+      toast.error(err.response.data.msg)
+      // console.log(err.response.data)
     }
   }
 
