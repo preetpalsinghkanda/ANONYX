@@ -26,7 +26,7 @@ const server = http.createServer(app);
 
 const SI = new Server(server, {
   cors: {
-    origin: "http://localhost:5173",
+    origin: ["http://localhost:5173","https://anonyx-wheat.vercel.app"],
     methods: ["GET", "POST"],
     credentials: true,
   },
