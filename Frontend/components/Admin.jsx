@@ -12,6 +12,7 @@ const Admin = () => {
     const [loading, setLoading] = useState(false)
     const [info, setInfo] = useState(null)
 
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
     const allUsers = async () => {
         try {
@@ -35,6 +36,9 @@ const Admin = () => {
             return toast.error("Please fill all inputs")
         }
 
+        if(!emailRegex.test(inputs.email.trim())){
+            return toast.error("Enter valid email")
+        }
 
         try {
             setLoading(true)

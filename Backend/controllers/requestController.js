@@ -106,7 +106,7 @@ const sendRequest = async (req, res) => {
             note: note?.trim()
         })
 
-        const populated = await request.populate("from", "anonyxName")
+        const populated = await request.populate("from", "anonyxName pic")
         req.app.get("io")?.to(`user:${toId}`).emit("new_request", populated)
 
 
@@ -132,7 +132,7 @@ const receiveRequest = async (req, res) => {
             status: "pending",
         }).sort({
             createdAt: -1
-        }).populate("from", "anonyxName")
+        }).populate("from", "anonyxName pic")
 
 
         return res.status(200).json({

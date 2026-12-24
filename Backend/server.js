@@ -57,7 +57,7 @@ SI.use(async (socket, next) => {
 
   } catch (err) {
 
-    console.log(err.message)
+    // console.log(err.message)
     next(new Error("Expired Token or Invalid Token"))
   }
 

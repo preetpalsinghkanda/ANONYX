@@ -7,7 +7,7 @@ const loginHandle = async (req, res) => {
 
     if (!secretCode || !secretPin) {
       return res.status(400).json({
-        message: "Please Enter Secret Code and PIN :(",
+        msg: "Please Enter Secret Code and PIN :(",
       });
     }
 
@@ -15,21 +15,21 @@ const loginHandle = async (req, res) => {
 
     if (!user) {
       return res.status(401).json({
-        message: "Wrong Secret Code or PIN",
+        msg: "Wrong Secret Code or PIN",
       });
     }
 
 
     if (user.secretPin !== Number(secretPin)) {
       return res.status(401).json({
-        message: "INCORRECT Secret Code or PIN"
+        msg: "INCORRECT Secret Code or PIN"
       })
 
     }
 
     if (user.isBanned) {
       return res.status(403).json({
-        message: "ID BANNED"
+        msg: "ID BANNED"
       })
     }
 
@@ -68,7 +68,7 @@ const loginHandle = async (req, res) => {
 
   } catch (err) {
     return res.status(500).josn({
-      message: err.message,
+      msg: err.msg,
     });
   }
 };

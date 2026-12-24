@@ -74,7 +74,7 @@ const deleteUser = async(req, res)=>{
 
     const {id} = req.params 
 
-    const user = await User.findOneAndDelete({
+    const user = await User.findOne({
 
       _id : id,
       role :"user" 
@@ -85,6 +85,11 @@ const deleteUser = async(req, res)=>{
         msg: "user not found"
       })
     }
+
+    req.app.get("io")?.to(`user:${id}`).emit("force_logout")
+
+
+    await User.findByIdAndDelete(id)
 
     return res.status(200).json({
       msg : "User Deleted!"

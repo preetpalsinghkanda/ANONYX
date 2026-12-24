@@ -70,7 +70,7 @@ const LoginPage = () => {
 
       toast.success("Login Success :)");
     } catch (err) {
-      toast.error(err.message || "Login Failed :(");
+      toast.error(err.response.data.msg || "Login Failed :(");
     } finally {
       setLoading(false);
     }

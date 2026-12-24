@@ -25,11 +25,13 @@ const AddAccept = ({ setNote }) => {
   const [noteText, setNoteText] = useState("")
 
   const sendRef = useRef(false)
-  const [isSend , setIsSend] = useState(false)
+  const [isSend, setIsSend] = useState(false)
 
   useEffect(() => {
 
-    api.get("/request/incoming").then((x) => setRequests(x.data.requests)).catch((err) => toast.error(err.response.data.msg))
+    api.get("/request/incoming")
+      .then((x) => { setRequests(x.data.requests.filter((x) => x.from)) })
+      .catch((err) => toast.error(err.response.data.msg))
 
 
     const handleNewRequest = (x) => {
@@ -65,7 +67,7 @@ const AddAccept = ({ setNote }) => {
 
   const handleSendRequest = async () => {
 
-    if(sendRef.current) return
+    if (sendRef.current) return
     sendRef.current = true
     setNoteShow(false)
     setIsSend(true)
@@ -86,9 +88,9 @@ const AddAccept = ({ setNote }) => {
 
     } catch (err) {
       toast.error(err.response.data.msg)
-    }finally{
+    } finally {
       sendRef.current = false,
-      setIsSend(false)
+        setIsSend(false)
     }
   }
 
@@ -97,7 +99,7 @@ const AddAccept = ({ setNote }) => {
 
       await api.put(`/request/${id}`, { action })
 
-      if(action === "accept"){
+      if (action === "accept") {
         window.dispatchEvent(new Event("chats_updated"))
       }
 
@@ -141,7 +143,7 @@ const AddAccept = ({ setNote }) => {
 
             <div className="flex bg-[#D6E3E6] rounded-2xl justify-between  py-3 px-4">
               <div className="flex gap-3">
-                <div className=" border rounded-full h-13 w-13 overflow-hidden ">
+                <div className="  rounded-full h-13 w-13 overflow-hidden ">
                   <img
                     className="overflow-hidden object-cover w-full h-full"
                     src={x.from.pic}

@@ -4,7 +4,7 @@ const User = require("../models/User")
 
 const myChats = async (req, res) => {
     try {
-        const chats = await Chats.find({ members: req.userId }).sort({ updatedAt: -1 }).populate("members", "anonyxName")
+        const chats = await Chats.find({ members: req.userId }).sort({ updatedAt: -1 }).populate("members", "anonyxName pic")
 
         const list = chats.map((x) => ({
             _id: x._id,
