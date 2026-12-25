@@ -19,7 +19,7 @@ const profileRoute = require("./routes/profilePic.js")
 
 
 const origins = [
-  "http://localhost:5173", "https://anonyx-wheat.vercel.app",
+  "http://localhost:5173", "https://anonyx-wheat.vercel.app","https://anonyx-kj7t-alpha.vercel.app",
 ]
 
 //database
