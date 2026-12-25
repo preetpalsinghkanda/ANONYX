@@ -27,11 +27,56 @@ const AddAccept = ({ setNote }) => {
   const sendRef = useRef(false)
   const [isSend, setIsSend] = useState(false)
 
+  const requestRef = useRef(null)
+
   useEffect(() => {
 
-    api.get("/request/incoming")
-      .then((x) => { setRequests(x.data.requests.filter((x) => x.from)) })
-      .catch((err) => toast.error(err.response.data.msg))
+    let active = true
+
+    const toastId = "loading-requests"
+
+    if (!requestRef.current) {
+      toast.loading("Loading requests", {
+        id: toastId
+      })
+
+      requestRef.current = api.get("/request/incoming")
+    }
+
+    requestRef.current
+      .then((x) => {
+        if (!active) {
+          return
+        }
+
+        setRequests(x.data.requests.filter((y) => y.from))
+
+        toast.success("Requests!", {
+          id: toastId
+        })
+
+      })
+      .catch((err) => {
+        if (!active) return
+
+        toast.error(
+          err.response.data.msg, { id: toastId }
+        )
+      })
+
+    // toast.promise(
+    //   ,
+    //   {
+    //     loading: "Loading requests ;)...",
+    //     success: (x) => {
+    //       setRequests(x.data.requests.filter((x) => x.from))
+    //     },
+    //     error: (err) => err.response.data.msg
+    //   }
+
+    // )
+    // .then()
+    // .catch((err) => toast.error(err.response.data.msg))
 
 
     const handleNewRequest = (x) => {
@@ -42,8 +87,13 @@ const AddAccept = ({ setNote }) => {
     socket.on("new_request", handleNewRequest)
 
 
-    return () => socket.off("new_request", handleNewRequest)
+    return () => {
+      active = false
+      socket.off("new_request", handleNewRequest)
+    }
   }, [])
+
+
 
   const handleSearchRequest = async () => {
 
@@ -97,7 +147,19 @@ const AddAccept = ({ setNote }) => {
   const handleRespondRequest = async (id, action) => {
     try {
 
-      await api.put(`/request/${id}`, { action })
+      await toast.promise(
+
+        api.put(`/request/${id}`, { action }),
+        {
+          loading:
+            action === "accept" ? "Accepting Request..." : "Rejecting Request...",
+          success:
+            action === "accept" ? "Request Accepted :)" : "Request rejected :(",
+
+          error: (err) => err.response.data.msg
+        }
+
+      )
 
       if (action === "accept") {
         window.dispatchEvent(new Event("chats_updated"))
@@ -105,14 +167,14 @@ const AddAccept = ({ setNote }) => {
 
       setRequests((x) => x.filter((y) => y._id !== id))
 
-      if (action === "accept") {
-        toast.success("Request Accepted:)")
-      } else {
-        toast.success("Request Rejected:(")
-      }
+      // if (action === "accept") {
+      //   toast.success("Request Accepted:)")
+      // } else {
+      //   toast.success("Request Rejected:(")
+      // }
 
     } catch (err) {
-      toast.error(err.response.data.msg)
+      // toast.error(err.response.data.msg)
     }
   }
 
@@ -176,7 +238,8 @@ const AddAccept = ({ setNote }) => {
               onChange={(x) => setCode(x.target.value)}
               value={code}
               maxLength={5}
-              className="tracking-[9px] flex items-center justify-center font-extrabold text-2xl w-42 outline-none uppercase  font-fira "
+              placeholder="-----"
+              className="tracking-[9px] flex placeholder:text-black/30 items-center justify-center font-extrabold text-2xl w-42 outline-none uppercase  font-fira "
               type="text"
             />
             <span className="cursor-pointer  text-[#497175]  text-2xl">

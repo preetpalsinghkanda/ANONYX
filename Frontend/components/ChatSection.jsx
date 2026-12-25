@@ -17,7 +17,7 @@ import { useEmojiDataState } from "emoji-picker-react/primitives";
 import img from "../src/data/images";
 import socket from "../src/lib/socket";
 
-const ChatSection = ({ activeChat,currentUser, favs = [], toggleFav , deleteChat, }) => {
+const ChatSection = ({ activeChat, currentUser, favs = [], toggleFav, deleteChat, }) => {
   const [message, setMessage] = useState("");
   const [messages, setMessages] = useState([]);
   const [showEmoji, setShowEmoji] = useState(false);
@@ -54,9 +54,9 @@ const ChatSection = ({ activeChat,currentUser, favs = [], toggleFav , deleteChat
   };
 
 
-  const handleDelete =()=>{
-    
-    if(isPublicChat) return 
+  const handleDelete = () => {
+
+    if (isPublicChat) return
     // try{}
 
     deleteChat?.(activeChat._id)
@@ -134,7 +134,7 @@ const ChatSection = ({ activeChat,currentUser, favs = [], toggleFav , deleteChat
           <div className="flex   text-2xl font-fira items-center justify-between">
             <div className="font-[500] flex items-center gap-2  ">
               <div className="h-10 w-10 overflow-hidden rounded-full">
-                <img className="h-full w-full object-cover" src={isPublicChat ?  activeChat.pic : activeChat.user?.pic} />
+                <img className="h-full w-full object-cover" src={isPublicChat ? activeChat.pic : activeChat.user?.pic} />
               </div>
               <span>{isPublicChat ? "Movie Chat" : activeChat.user?.anonyxName || "Deleted"}</span>
             </div>
@@ -154,7 +154,7 @@ const ChatSection = ({ activeChat,currentUser, favs = [], toggleFav , deleteChat
                 icon={faCircleExclamation}
               />
 
-             { !isPublicChat &&  <FontAwesomeIcon onClick={handleDelete} className="cursor-pointer hover:text-[red]" icon={faTrashCan} />}
+              {!isPublicChat && <FontAwesomeIcon onClick={handleDelete} className="cursor-pointer hover:text-[red]" icon={faTrashCan} />}
             </div>
           </div>
         </div>
@@ -174,7 +174,7 @@ const ChatSection = ({ activeChat,currentUser, favs = [], toggleFav , deleteChat
                   </p>
                 )}
                 <p
-                  className={`px-4 font-fira py-2 rounded-2xl ${!isMe ? " text-black bg-[#F5F5F5]   rounded-bl-sm" : "text-black bg-[#EFF5F5] rounded-br-sm"} text-sm break-words`}
+                  className={`px-4 font-fira py-2 rounded-2xl border border-black/10 max-w-80  ${!isMe ? " text-black bg-[#F5F5F5]   rounded-bl-sm" : "text-black bg-[#EFF5F5] rounded-br-sm"} text-sm break-words`}
                 >
                   {msg.message}
                 </p>
