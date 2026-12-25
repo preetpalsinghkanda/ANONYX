@@ -46,7 +46,7 @@ const LoginPage = () => {
       return toast.error("Enter valid CODE or PIN!");
     }
 
-    setLoading(true);
+    const toastId = toast.loading("Checking credentials...")
     try {
       const res = await api.post("/auth/login", { secretCode, secretPin });
 
@@ -59,13 +59,12 @@ const LoginPage = () => {
       socket.connect();
 
 
+      toast.success("Login Success:)", { id: toastId })
       navigate("/dashboard");
 
-      toast.success("Login Success :)");
+      // toast.success("Login Success :)");
     } catch (err) {
-      toast.error(err.response.data.msg || "Login Failed :(");
-    } finally {
-      setLoading(false);
+      toast.error(err.response.data.msg || "Login Failed :(", { id: toastId });
     }
   };
 
