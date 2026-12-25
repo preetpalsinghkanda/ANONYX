@@ -17,6 +17,11 @@ const profileRoute = require("./routes/profilePic.js")
 
 // const code = require("./utils/secretPin");
 
+
+const origins = [
+  "http://localhost:5173", "https://anonyx-wheat.vercel.app",
+]
+
 //database
 const connectDataBase = require("./config/database");
 // const { default: socket } = require("../Frontend/src/lib/socket.js");
@@ -26,7 +31,7 @@ const server = http.createServer(app);
 
 const SI = new Server(server, {
   cors: {
-    origin: ["http://localhost:5173","https://anonyx-wheat.vercel.app"],
+    origin: origins,
     methods: ["GET", "POST"],
     credentials: true,
   },
@@ -69,7 +74,7 @@ SI.use(async (socket, next) => {
 app.use(cors(
 
   {
-    origin: "http://localhost:5173",
+    origin: origins,
     methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true,
 
@@ -102,7 +107,7 @@ app.use('/auth', authRoutes)
 
 app.use("/request", ChatRequest)
 
-app.use("/api",profileRoute)
+app.use("/api", profileRoute)
 
 
 SI.on("connection", (socket) => {
