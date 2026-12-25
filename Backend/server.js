@@ -19,7 +19,7 @@ const profileRoute = require("./routes/profilePic.js")
 
 
 const origins = [
-  "http://localhost:5173", "https://anonyx-wheat.vercel.app","https://anonyx-kj7t-alpha.vercel.app",
+  "http://localhost:5173", "https://anonyx-wheat.vercel.app", "https://anonyx-kj7t-alpha.vercel.app",
 ]
 
 //database
@@ -84,7 +84,21 @@ app.use(cors(
 app.use(express.json());
 
 //mongo connect
-connectDataBase();
+// connectDataBase();
+
+app.use(async (req, res, next) => {
+
+  try {
+    await connectDataBase()
+
+    next()
+
+  } catch (err) {
+    return res.status(500).json({
+      msg: "connection failed"
+    })
+  }
+})
 
 app.set("io", SI)
 
