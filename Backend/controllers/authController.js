@@ -62,12 +62,9 @@ const loginHandle = async (req, res) => {
 
 
 
-
-
-
-
   } catch (err) {
-    return res.status(500).josn({
+    console.log(err.message)
+    return res.status(500).json({
       msg: err.msg,
     });
   }
